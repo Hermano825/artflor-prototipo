@@ -1,0 +1,2855 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Monte seu Arranjo ou Evento · Estúdio Art Flor — Floricultura em Fortaleza desde 1991</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --creme: #faf6f1;
+        --creme-2: #f3eae1;
+        --branco: #ffffff;
+        --verde: #1b3b2b;
+        --verde-2: #244d39;
+        --verde-soft: #e9f1ec;
+        --blush: #fad6dc;
+        --blush-soft: #fdf2f4;
+        --rose: #9e6870;
+        --rose-dark: #7d4d55;
+        --gold: #c69745;
+        --espresso: #2c211e;
+        --muted: #6e5f5a;
+        --borda: rgba(44, 33, 30, 0.1);
+        --shadow: 0 14px 40px rgba(44, 33, 30, 0.08);
+        --radius: 22px;
+        --accent-bar: #1b3b2b;
+        --hero-accent: #1b3b2b;
+        --cta-bg: #1b3b2b;
+        --cta-bg-hover: #244d39;
+        --eyebrow-bg: rgba(250, 214, 220, 0.62);
+        --eyebrow-ink: #7d4d55;
+      }
+
+      /* TEMA SAZONAL: DIA DOS NAMORADOS */
+      body[data-season="namorados"] {
+        --creme: #fdf6f7;
+        --creme-2: #f9e6ea;
+        --verde: #7b1e2e;
+        --verde-2: #962639;
+        --verde-soft: #fbecef;
+        --blush: #f7c5cf;
+        --blush-soft: #fff2f5;
+        --rose: #9e3147;
+        --rose-dark: #7b1e2e;
+        --accent-bar: #6b1726;
+        --hero-accent: #8c2033;
+        --cta-bg: #7b1e2e;
+        --cta-bg-hover: #962639;
+        --eyebrow-bg: rgba(123, 30, 46, 0.12);
+        --eyebrow-ink: #7b1e2e;
+      }
+
+      /* TEMA SAZONAL: NATAL ART FLOR */
+      body[data-season="natal"] {
+        --creme: #faf7f0;
+        --creme-2: #f1e9d8;
+        --verde: #133024;
+        --verde-2: #1c4434;
+        --verde-soft: #e6efe9;
+        --blush: #e9d2a2;
+        --blush-soft: #fbf5e7;
+        --rose: #8e1e26;
+        --rose-dark: #75161d;
+        --accent-bar: #102a1f;
+        --hero-accent: #8e1e26;
+        --cta-bg: #8e1e26;
+        --cta-bg-hover: #a7252f;
+        --eyebrow-bg: rgba(142, 30, 38, 0.12);
+        --eyebrow-ink: #8e1e26;
+      }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+
+      body {
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+        background: var(--creme);
+        color: var(--espresso);
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+        min-height: 100vh;
+        transition: background-color 0.45s ease, color 0.35s ease;
+      }
+
+      h1, h2, h3, h4, .serif {
+        font-family: "Playfair Display", Georgia, serif;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+
+      .handwritten { font-family: "Caveat", cursive; font-weight: 600; }
+
+      a { color: inherit; text-decoration: none; }
+      img { display: block; max-width: 100%; }
+      button { font-family: inherit; }
+
+      .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+      /* ============ BARRA DE DEMONSTRAÇÃO ============ */
+      .demo-bar {
+        background: var(--accent-bar);
+        color: #fff;
+        font-size: 12.5px;
+        padding: 9px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+        transition: background-color 0.4s ease;
+      }
+
+      .demo-bar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+      .demo-tag {
+        background: rgba(255, 255, 255, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        color: var(--blush);
+        padding: 3px 10px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .season-switch {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        background: rgba(255, 255, 255, 0.12);
+        padding: 3px;
+        border-radius: 999px;
+      }
+
+      .season-btn {
+        border: none;
+        background: transparent;
+        color: rgba(255, 255, 255, 0.86);
+        font-size: 11.5px;
+        font-weight: 500;
+        padding: 5px 12px;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .season-btn.active {
+        background: var(--blush);
+        color: var(--espresso);
+        font-weight: 700;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+      }
+
+      .demo-bar-right { display: flex; align-items: center; gap: 12px; }
+      .demo-link { color: rgba(255, 255, 255, 0.88); font-weight: 500; font-size: 12px; }
+      .demo-link:hover { color: #fff; text-decoration: underline; }
+
+      .demo-link-pill {
+        background: #fff;
+        color: var(--verde);
+        padding: 5px 13px;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 12px;
+        transition: transform 0.15s ease;
+      }
+
+      .demo-link-pill:hover { transform: translateY(-1px); }
+
+      /* ============ CABEÇALHO ============ */
+      header.site-header {
+        position: sticky;
+        top: 0;
+        z-index: 45;
+        background: color-mix(in srgb, var(--creme) 93%, transparent);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--borda);
+      }
+
+      .header-inner {
+        height: 74px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+      }
+
+      .brand { display: flex; align-items: center; gap: 12px; }
+
+      .brand-circle {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: var(--blush);
+        border: 1px solid rgba(158, 104, 112, 0.28);
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        transition: background-color 0.35s ease;
+      }
+
+      .brand-name {
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 21px;
+        font-weight: 600;
+        line-height: 1.1;
+      }
+
+      .brand-since {
+        font-size: 10.5px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .header-note { font-size: 12.5px; color: var(--muted); }
+      .header-note strong { color: var(--verde); }
+
+      /* ============ BOTÕES ============ */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 22px;
+        border-radius: 999px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        border: 1px solid transparent;
+        transition: all 0.2s ease;
+      }
+
+      .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+      .btn-primary { background: var(--cta-bg); color: #fff; }
+      .btn-primary:not(:disabled):hover {
+        background: var(--cta-bg-hover);
+        transform: translateY(-1px);
+        box-shadow: 0 10px 24px rgba(27, 59, 43, 0.22);
+      }
+      .btn-outline { background: rgba(255, 255, 255, 0.88); border-color: rgba(44, 33, 30, 0.18); color: var(--espresso); }
+      .btn-outline:hover { background: #fff; border-color: var(--verde); color: var(--verde); }
+      .btn-ghost { background: transparent; color: var(--muted); padding: 10px 8px; }
+      .btn-ghost:hover { color: var(--verde); }
+      .btn-sm { padding: 9px 16px; font-size: 13px; }
+      .btn-lg { padding: 15px 28px; font-size: 15px; }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--eyebrow-ink);
+        background: var(--eyebrow-bg);
+        padding: 6px 14px;
+        border-radius: 999px;
+      }
+
+      /* ============ PROGRESSO ============ */
+      .progress-wrap {
+        position: sticky;
+        top: 74px;
+        z-index: 40;
+        background: color-mix(in srgb, var(--creme) 94%, transparent);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--borda);
+        padding: 14px 0 15px;
+      }
+
+      .progress-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 14px;
+        margin-bottom: 11px;
+      }
+
+      .progress-step-label {
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 15.5px;
+        color: var(--verde);
+      }
+
+      .progress-count { font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+
+      .progress-track {
+        height: 5px;
+        border-radius: 999px;
+        background: rgba(44, 33, 30, 0.09);
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        height: 100%;
+        width: 25%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--rose) 0%, var(--verde) 100%);
+        transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .progress-pips { display: flex; gap: 18px; margin-top: 11px; flex-wrap: wrap; }
+
+      .pip {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 12px;
+        color: var(--muted);
+        background: none;
+        border: none;
+        cursor: default;
+        padding: 0;
+      }
+
+      .pip i {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        border: 1.5px solid rgba(44, 33, 30, 0.2);
+        display: grid;
+        place-items: center;
+        font-size: 10px;
+        font-style: normal;
+        font-weight: 700;
+        transition: all 0.3s ease;
+      }
+
+      .pip.done { color: var(--verde); cursor: pointer; }
+      .pip.done i { background: var(--verde); border-color: var(--verde); color: #fff; }
+      .pip.current { color: var(--espresso); font-weight: 600; }
+      .pip.current i { border-color: var(--rose); background: var(--blush); color: var(--rose-dark); }
+
+      /* ============ PALCO DOS PASSOS ============ */
+      main { padding: 40px 0 120px; }
+
+      .step { display: none; animation: stepIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+      .step.active { display: block; }
+
+      @keyframes stepIn {
+        from { opacity: 0; transform: translateY(16px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      .step-head { max-width: 680px; margin-bottom: 26px; }
+      .step-head h1 {
+        font-size: clamp(27px, 3.4vw, 40px);
+        line-height: 1.1;
+        margin: 14px 0 10px;
+      }
+      .step-head h1 em { font-style: italic; color: var(--hero-accent); }
+      .step-head p { color: var(--muted); font-size: 15px; }
+
+      .choice-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 18px;
+      }
+
+      .choice {
+        position: relative;
+        text-align: left;
+        background: var(--branco);
+        border: 1px solid var(--borda);
+        border-radius: var(--radius);
+        overflow: hidden;
+        cursor: pointer;
+        padding: 0;
+        transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      }
+
+      .choice:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: rgba(158, 104, 112, 0.45); }
+      .choice:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
+
+      .choice.selected {
+        border-color: var(--verde);
+        box-shadow: 0 0 0 2px var(--verde), 0 16px 34px rgba(27, 59, 43, 0.14);
+        transform: translateY(-4px);
+      }
+
+      .choice-img {
+        width: 100%;
+        aspect-ratio: 16 / 11;
+        object-fit: cover;
+        background: var(--creme-2);
+      }
+
+      .choice-body { padding: 15px 17px 17px; }
+      .choice-title { font-family: "Playfair Display", Georgia, serif; font-size: 17.5px; line-height: 1.2; }
+      .choice-sub { font-size: 12.5px; color: var(--muted); margin-top: 5px; }
+
+      .choice-check {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: var(--verde);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-size: 14px;
+        opacity: 0;
+        transform: scale(0.5);
+        transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .choice.selected .choice-check { opacity: 1; transform: scale(1); }
+
+      .swatch-dots { display: inline-flex; gap: 5px; }
+      .swatch-dots i {
+        width: 15px;
+        height: 15px;
+        border-radius: 50%;
+        display: block;
+        border: 1px solid rgba(44, 33, 30, 0.14);
+        box-shadow: inset 0 -2px 4px rgba(0, 0, 0, 0.08);
+      }
+
+      .choice-palette-top { display: flex; align-items: center; gap: 10px; margin-bottom: 9px; }
+
+      .opt-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        background: var(--branco);
+        border: 1px solid var(--borda);
+        border-radius: 999px;
+        padding: 11px 18px;
+        font-size: 13.5px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.18s ease;
+      }
+
+      .opt-chip:hover { border-color: var(--rose); transform: translateY(-1px); }
+      .opt-chip.active {
+        background: var(--verde);
+        border-color: var(--verde);
+        color: #fff;
+        box-shadow: 0 8px 18px rgba(27, 59, 43, 0.18);
+      }
+      .opt-chip.active .swatch-dots i { border-color: rgba(255, 255, 255, 0.5); }
+
+      .chip-row { display: flex; flex-wrap: wrap; gap: 11px; }
+
+      .field-label {
+        display: block;
+        font-size: 11.5px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+        font-weight: 600;
+        margin-bottom: 12px;
+      }
+
+      .block { margin-bottom: 30px; }
+
+      .hint-inline { font-size: 12.5px; color: var(--muted); margin-top: 10px; }
+      .hint-inline strong { color: var(--verde); }
+
+      .step-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 32px;
+        padding-top: 22px;
+        border-top: 1px solid var(--borda);
+      }
+
+      /* ============ TELA DE TRANSIÇÃO DA IA ============ */
+      .ia-loading {
+        display: none;
+        min-height: 54vh;
+        place-items: center;
+        text-align: center;
+      }
+      .ia-loading.active { display: grid; animation: stepIn 0.35s ease both; }
+
+      .bloom {
+        position: relative;
+        width: 108px;
+        height: 108px;
+        margin: 0 auto 26px;
+      }
+
+      .bloom span {
+        position: absolute;
+        inset: 0;
+        margin: auto;
+        width: 34px;
+        height: 34px;
+        border-radius: 50% 50% 50% 8%;
+        background: var(--blush);
+        opacity: 0.72;
+        transform-origin: 50% 100%;
+        animation: petal 1.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      }
+
+      .bloom span:nth-child(1) { transform: rotate(0deg) translateY(-26px); animation-delay: 0s; }
+      .bloom span:nth-child(2) { transform: rotate(72deg) translateY(-26px); animation-delay: 0.08s; background: var(--rose); opacity: 0.5; }
+      .bloom span:nth-child(3) { transform: rotate(144deg) translateY(-26px); animation-delay: 0.16s; }
+      .bloom span:nth-child(4) { transform: rotate(216deg) translateY(-26px); animation-delay: 0.24s; background: var(--verde); opacity: 0.42; }
+      .bloom span:nth-child(5) { transform: rotate(288deg) translateY(-26px); animation-delay: 0.32s; }
+
+      .bloom b {
+        position: absolute;
+        inset: 0;
+        margin: auto;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: var(--gold);
+        opacity: 0.9;
+      }
+
+      @keyframes petal {
+        0% { opacity: 0.25; }
+        45% { opacity: 0.85; }
+        100% { opacity: 0.25; }
+      }
+
+      .ia-loading h2 { font-size: clamp(22px, 3vw, 30px); margin-bottom: 8px; }
+      .ia-loading p { color: var(--muted); font-size: 14px; }
+
+      .ia-checks {
+        margin-top: 22px;
+        display: grid;
+        gap: 8px;
+        justify-items: center;
+        font-size: 13px;
+        color: var(--verde);
+      }
+      .ia-checks span { opacity: 0; transition: opacity 0.3s ease; }
+      .ia-checks span.on { opacity: 1; }
+
+      /* ============ PASSO 3 · WORKBENCH VISUAL (FLORES C/ FOTO + PORTE AO VIVO) ============ */
+      .step3-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+        gap: 28px;
+        align-items: start;
+      }
+
+      .flower-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .flower-card {
+        position: relative;
+        text-align: left;
+        background: var(--branco);
+        border: 1.5px solid var(--borda);
+        border-radius: 18px;
+        overflow: hidden;
+        cursor: pointer;
+        padding: 0;
+        font-family: inherit;
+        color: var(--espresso);
+        transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .flower-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--rose);
+        box-shadow: 0 10px 24px rgba(44, 33, 30, 0.08);
+      }
+
+      .flower-card.active {
+        border-color: var(--verde);
+        box-shadow: 0 0 0 2px var(--verde), 0 12px 26px rgba(27, 59, 43, 0.14);
+      }
+
+      .flower-card img {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+        background: var(--creme);
+        transition: transform 0.4s ease;
+      }
+
+      .flower-card:hover img { transform: scale(1.04); }
+
+      .flower-card .f-check {
+        position: absolute;
+        top: 9px;
+        right: 9px;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: var(--verde);
+        color: #fff;
+        font-size: 12px;
+        font-weight: 700;
+        display: grid;
+        place-items: center;
+        opacity: 0;
+        transform: scale(0.6);
+        transition: all 0.2s ease;
+      }
+
+      .flower-card.active .f-check { opacity: 1; transform: scale(1); }
+
+      .flower-card .f-body {
+        padding: 10px 12px 12px;
+      }
+
+      .flower-card .f-name {
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 1.2;
+        color: var(--espresso);
+      }
+
+      .flower-card .f-sub {
+        font-size: 11.5px;
+        color: var(--muted);
+        margin-top: 3px;
+        line-height: 1.3;
+      }
+
+      .porte-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .porte-card {
+        text-align: left;
+        background: var(--branco);
+        border: 1.5px solid var(--borda);
+        border-radius: 16px;
+        padding: 13px 15px;
+        cursor: pointer;
+        font-family: inherit;
+        color: var(--espresso);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        transition: all 0.18s ease;
+      }
+
+      .porte-card:hover { border-color: var(--rose); transform: translateY(-1px); }
+
+      .porte-card.active {
+        background: var(--verde);
+        border-color: var(--verde);
+        color: #fff;
+        box-shadow: 0 8px 20px rgba(27, 59, 43, 0.18);
+      }
+
+      .porte-bars {
+        display: flex;
+        align-items: flex-end;
+        gap: 3px;
+        height: 26px;
+        flex-shrink: 0;
+      }
+
+      .porte-bars i {
+        width: 5px;
+        border-radius: 3px;
+        background: rgba(44, 33, 30, 0.18);
+      }
+
+      .porte-bars i.lit { background: var(--verde); }
+      .porte-card.active .porte-bars i { background: rgba(255, 255, 255, 0.25); }
+      .porte-card.active .porte-bars i.lit { background: var(--blush); }
+
+      .porte-card strong { display: block; font-size: 13.5px; line-height: 1.2; }
+      .porte-card span { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+      .porte-card.active span { color: rgba(255, 255, 255, 0.82); }
+
+      /* Painel direito do Passo 3: prévia ao vivo da composição */
+      .live-comp-card {
+        background: var(--branco);
+        border: 1px solid var(--borda);
+        border-radius: 24px;
+        padding: 18px;
+        box-shadow: var(--shadow);
+        position: sticky;
+        top: 96px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .live-stage {
+        position: relative;
+        aspect-ratio: 4 / 3.5;
+        border-radius: 18px;
+        overflow: hidden;
+        background: var(--creme-2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .live-stage img.live-bg {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+      }
+
+      .live-scale-badge {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        background: rgba(27, 59, 43, 0.92);
+        color: #fff;
+        font-size: 11.5px;
+        font-weight: 600;
+        padding: 6px 12px;
+        border-radius: 999px;
+        box-shadow: 0 6px 16px rgba(27, 59, 43, 0.24);
+      }
+
+      .live-flowers-strip {
+        position: absolute;
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        background: rgba(255, 255, 255, 0.94);
+        backdrop-filter: blur(8px);
+        border: 1px solid var(--borda);
+        border-radius: 16px;
+        padding: 9px 11px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .live-flower-thumbs {
+        display: flex;
+        align-items: center;
+      }
+
+      .live-flower-thumbs img {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2.5px solid #fff;
+        box-shadow: 0 4px 10px rgba(44, 33, 30, 0.16);
+        margin-left: -10px;
+      }
+
+      .live-flower-thumbs img:first-child { margin-left: 0; }
+
+      /* ============ OBJETOS VISUAIS REAIS NA FOTO (PASSO 4) ============ */
+      .palco.luxo-on > img.cena {
+        transform: scale(1.1);
+        filter: saturate(1.08) contrast(1.04);
+      }
+
+      .volume-seal {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        z-index: 6;
+        background: linear-gradient(135deg, #c69745 0%, #9b7024 100%);
+        color: #fff;
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        padding: 7px 13px;
+        border-radius: 999px;
+        box-shadow: 0 8px 20px rgba(44, 33, 30, 0.28);
+        opacity: 0;
+        transform: translateY(-8px) scale(0.9);
+        pointer-events: none;
+        transition: all 0.35s cubic-bezier(0.34, 1.4, 0.64, 1);
+      }
+
+      .volume-seal.on { opacity: 1; transform: translateY(0) scale(1); }
+
+      /* Props fotográficos/ilustrados reais clicáveis na cena */
+      .prop-item {
+        position: absolute;
+        z-index: 5;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(18px) scale(0.76);
+        transition: opacity 0.4s ease, transform 0.48s cubic-bezier(0.34, 1.45, 0.64, 1);
+        cursor: pointer;
+        border: none;
+        background: transparent;
+        padding: 0;
+      }
+
+      .prop-item.on {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0) scale(1);
+      }
+
+      .prop-item.on:hover {
+        transform: translateY(-3px) scale(1.04);
+      }
+
+      .prop-item .prop-caption {
+        position: absolute;
+        left: 50%;
+        bottom: -8px;
+        transform: translateX(-50%);
+        background: rgba(27, 59, 43, 0.92);
+        color: #fff;
+        font-size: 10px;
+        font-weight: 600;
+        padding: 3px 8px;
+        border-radius: 999px;
+        white-space: nowrap;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+        opacity: 0;
+        transition: opacity 0.2s ease;
+      }
+
+      .prop-item.on:hover .prop-caption { opacity: 1; }
+
+      .prop-chocolates {
+        left: 4%;
+        bottom: 22%;
+        width: 29%;
+        filter: drop-shadow(0 16px 22px rgba(24, 14, 10, 0.42));
+      }
+
+      .prop-caixa {
+        right: 4%;
+        bottom: 5%;
+        width: 27%;
+        filter: drop-shadow(0 16px 22px rgba(24, 14, 10, 0.36));
+      }
+
+      .prop-vela {
+        right: 5%;
+        top: 32%;
+        width: 17%;
+        filter: drop-shadow(0 14px 20px rgba(24, 14, 10, 0.34));
+      }
+
+      .prop-relicario {
+        left: 8%;
+        top: 14%;
+        width: 15%;
+        filter: drop-shadow(0 10px 18px rgba(24, 14, 10, 0.35));
+      }
+
+      @keyframes chamaVela {
+        0%, 100% { transform: scale(1) rotate(-1deg); opacity: 0.95; }
+        50% { transform: scale(1.06, 0.94) rotate(2deg); opacity: 1; }
+      }
+
+      .vela-chama {
+        transform-origin: 50% 85%;
+        animation: chamaVela 1.6s ease-in-out infinite;
+      }
+
+      @media (max-width: 900px) {
+        .step3-grid { grid-template-columns: 1fr; }
+        .live-comp-card { position: static; }
+        .flower-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+
+      @media (max-width: 560px) {
+        .porte-grid { grid-template-columns: 1fr; }
+      }
+
+      /* ============ ESTÚDIO (PASSO 4) ============ */
+      .studio-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+        gap: 30px;
+        align-items: start;
+      }
+
+      .palco-card {
+        background: var(--branco);
+        border: 1px solid var(--borda);
+        border-radius: var(--radius);
+        padding: 14px;
+        box-shadow: var(--shadow);
+      }
+
+      .palco {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 4 / 5;
+        border-radius: 16px;
+        overflow: hidden;
+        background: var(--creme-2);
+        isolation: isolate;
+      }
+
+      .palco > img.cena {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: opacity 0.5s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .palco.swapping > img.cena { opacity: 0; transform: scale(1.04); }
+
+      .palco .tint {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        mix-blend-mode: soft-light;
+        opacity: 0;
+        transition: opacity 0.5s ease, background-color 0.5s ease;
+      }
+
+      .palco .vinheta {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: radial-gradient(120% 90% at 50% 18%, rgba(0, 0, 0, 0) 45%, rgba(44, 33, 30, 0.22) 100%);
+      }
+
+      /* Hotspots clicáveis sobre a foto */
+      .hotspot {
+        position: absolute;
+        left: var(--x);
+        top: var(--y);
+        transform: translate(-50%, -50%);
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        border: none;
+        background: rgba(255, 255, 255, 0.92);
+        box-shadow: 0 4px 14px rgba(44, 33, 30, 0.3);
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+        z-index: 6;
+        padding: 0;
+        transition: transform 0.2s ease, background-color 0.25s ease;
+      }
+
+      .hotspot:hover { transform: translate(-50%, -50%) scale(1.14); }
+      .hotspot:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+      .hotspot em {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--verde);
+        display: block;
+        font-style: normal;
+        transition: background-color 0.25s ease;
+      }
+
+      .hotspot::after {
+        content: "";
+        position: absolute;
+        inset: -8px;
+        border-radius: 50%;
+        border: 1.5px solid rgba(255, 255, 255, 0.78);
+        animation: pulso 2.4s ease-out infinite;
+      }
+
+      @keyframes pulso {
+        0% { transform: scale(0.72); opacity: 0.85; }
+        70% { transform: scale(1.25); opacity: 0; }
+        100% { transform: scale(1.25); opacity: 0; }
+      }
+
+      .hotspot.on { background: var(--verde); }
+      .hotspot.on em { background: var(--blush); }
+      .hotspot.on::after { animation: none; border-color: rgba(255, 255, 255, 0.45); }
+
+      .hotspot .tag {
+        position: absolute;
+        left: 50%;
+        bottom: calc(100% + 11px);
+        transform: translateX(-50%) translateY(5px);
+        white-space: nowrap;
+        background: rgba(27, 59, 43, 0.94);
+        color: #fff;
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        padding: 6px 11px;
+        border-radius: 999px;
+        opacity: 0;
+        pointer-events: none;
+        transition: all 0.22s ease;
+        box-shadow: 0 6px 18px rgba(27, 59, 43, 0.3);
+      }
+
+      .hotspot .tag::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 100%;
+        transform: translateX(-50%);
+        border: 5px solid transparent;
+        border-top-color: rgba(27, 59, 43, 0.94);
+      }
+
+      .hotspot:hover .tag,
+      .hotspot:focus-visible .tag,
+      .hotspot.on .tag { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+      /* Laço / acabamento ilustrado sobre a fita da foto */
+      .laco {
+        position: absolute;
+        left: var(--x);
+        top: var(--y);
+        transform: translate(-50%, -50%) scale(0.4);
+        width: 128px;
+        opacity: 0;
+        z-index: 4;
+        pointer-events: none;
+        filter: drop-shadow(0 8px 16px rgba(44, 33, 30, 0.3));
+        transition: opacity 0.4s ease, transform 0.55s cubic-bezier(0.34, 1.4, 0.64, 1);
+      }
+
+      .laco.on { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+
+      /* Cartão manuscrito sobre a cena */
+      .cartao-cena {
+        position: absolute;
+        left: 6%;
+        bottom: 6%;
+        width: 47%;
+        max-width: 250px;
+        background: linear-gradient(170deg, #fdfaf4 0%, #f4ece0 100%);
+        border: 1px solid rgba(44, 33, 30, 0.14);
+        border-radius: 7px;
+        padding: 14px 15px 12px;
+        transform: rotate(-4.5deg) translateY(16px) scale(0.92);
+        opacity: 0;
+        pointer-events: none;
+        z-index: 5;
+        box-shadow: 0 16px 30px rgba(44, 33, 30, 0.34);
+        transition: all 0.45s cubic-bezier(0.34, 1.4, 0.64, 1);
+      }
+
+      .cartao-cena.on { opacity: 1; transform: rotate(-4.5deg) translateY(0) scale(1); }
+
+      .cartao-cena .cartao-selo {
+        font-size: 9px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--rose-dark);
+        margin-bottom: 5px;
+      }
+
+      .cartao-cena .cartao-txt {
+        font-family: "Caveat", cursive;
+        font-weight: 600;
+        font-size: 21px;
+        line-height: 1.22;
+        color: #3a2b26;
+        word-break: break-word;
+      }
+
+      .cartao-cena .cartao-ass {
+        margin-top: 8px;
+        font-family: "Caveat", cursive;
+        font-size: 15px;
+        color: var(--rose-dark);
+        text-align: right;
+      }
+
+      /* Mimos visuais que entram e saem da cena */
+      .mimo {
+        position: absolute;
+        left: var(--x);
+        top: var(--y);
+        transform: translate(-50%, -50%) scale(0.6);
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        background: rgba(255, 255, 255, 0.95);
+        border: 1px solid rgba(44, 33, 30, 0.1);
+        border-radius: 999px;
+        padding: 7px 13px 7px 9px;
+        font-size: 11.5px;
+        font-weight: 600;
+        color: var(--espresso);
+        opacity: 0;
+        pointer-events: none;
+        z-index: 5;
+        box-shadow: 0 10px 22px rgba(44, 33, 30, 0.26);
+        transition: all 0.42s cubic-bezier(0.34, 1.5, 0.64, 1);
+        white-space: nowrap;
+      }
+
+      .mimo.on { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+      .mimo span.ico { font-size: 15px; line-height: 1; }
+
+      .brilho {
+        position: absolute;
+        inset: 0;
+        z-index: 7;
+        pointer-events: none;
+        background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.58) 50%, transparent 62%);
+        opacity: 0;
+      }
+
+      .brilho.run { animation: varrer 0.85s ease-out; }
+
+      @keyframes varrer {
+        0% { opacity: 0; transform: translateX(-60%); }
+        35% { opacity: 1; }
+        100% { opacity: 0; transform: translateX(60%); }
+      }
+
+      .palco-legend {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 6px 4px;
+        flex-wrap: wrap;
+      }
+
+      .palco-legend .titulo { font-family: "Playfair Display", Georgia, serif; font-size: 17px; }
+      .palco-legend .dica { font-size: 11.5px; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; }
+
+      /* Barra rápida de camadas */
+      .camadas {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(152px, 1fr));
+        gap: 9px;
+        margin-top: 8px;
+      }
+
+      .camada {
+        text-align: left;
+        background: var(--creme);
+        border: 1px solid var(--borda);
+        border-radius: 14px;
+        padding: 10px 12px;
+        cursor: pointer;
+        transition: all 0.18s ease;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .camada:hover { border-color: var(--rose); background: var(--branco); transform: translateY(-1px); }
+
+      .camada.on {
+        background: var(--verde-soft);
+        border-color: rgba(27, 59, 43, 0.4);
+        box-shadow: inset 0 0 0 1px rgba(27, 59, 43, 0.14);
+      }
+
+      .camada.destaque { box-shadow: 0 0 0 2px var(--blush); }
+
+      .camada .ico {
+        width: 30px;
+        height: 30px;
+        border-radius: 9px;
+        background: var(--branco);
+        border: 1px solid var(--borda);
+        display: grid;
+        place-items: center;
+        font-size: 15px;
+        flex-shrink: 0;
+      }
+
+      .camada.on .ico { background: var(--verde); border-color: var(--verde); }
+      .camada .nome { display: block; font-size: 12.5px; font-weight: 600; line-height: 1.2; }
+      .camada .estado { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+      .camada.on .estado { color: var(--verde); font-weight: 600; }
+
+      .cartao-input-wrap {
+        margin-top: 9px;
+        display: none;
+        gap: 8px;
+        align-items: center;
+      }
+      .cartao-input-wrap.on { display: flex; }
+
+      input[type="text"], input[type="tel"], textarea, select {
+        width: 100%;
+        font-family: inherit;
+        font-size: 13.5px;
+        color: var(--espresso);
+        background: var(--branco);
+        border: 1px solid var(--borda);
+        border-radius: 12px;
+        padding: 11px 14px;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      input:focus, textarea:focus {
+        outline: none;
+        border-color: var(--verde);
+        box-shadow: 0 0 0 3px rgba(27, 59, 43, 0.1);
+      }
+
+      .cartao-input-wrap input { font-family: "Caveat", cursive; font-size: 18px; }
+
+      /* Painel lateral do resultado */
+      .resumo-card {
+        background: var(--branco);
+        border: 1px solid var(--borda);
+        border-radius: var(--radius);
+        padding: 24px;
+        box-shadow: var(--shadow);
+      }
+
+      .resumo-card h2 { font-size: 23px; line-height: 1.15; margin-bottom: 6px; }
+      .resumo-card .sub { font-size: 13.5px; color: var(--muted); margin-bottom: 18px; }
+
+      .resumo-linhas { display: grid; gap: 1px; background: var(--borda); border-radius: 14px; overflow: hidden; margin-bottom: 16px; }
+      .resumo-linhas > div {
+        background: var(--creme);
+        padding: 10px 14px;
+        display: flex;
+        gap: 14px;
+        justify-content: space-between;
+        align-items: baseline;
+        font-size: 13px;
+      }
+      .resumo-linhas span { color: var(--muted); flex-shrink: 0; }
+      .resumo-linhas strong { text-align: right; font-weight: 600; }
+      .resumo-linhas button.editar {
+        background: none;
+        border: none;
+        color: var(--rose-dark);
+        font-size: 11.5px;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: underline;
+        padding: 0;
+        flex-shrink: 0;
+      }
+
+      .preco-box {
+        background: var(--verde-soft);
+        border: 1px solid rgba(27, 59, 43, 0.22);
+        border-radius: 16px;
+        padding: 16px 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        margin-bottom: 18px;
+      }
+
+      .preco-box .rot { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--verde); font-weight: 600; }
+      .preco-box .val { font-family: "Playfair Display", Georgia, serif; font-size: 27px; color: var(--verde); line-height: 1.1; }
+      .preco-box .obs { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+      .ajuste-box {
+        background: var(--blush-soft);
+        border: 1px dashed rgba(158, 104, 112, 0.5);
+        border-radius: 16px;
+        padding: 15px 16px;
+        margin-bottom: 18px;
+      }
+
+      .ajuste-box .tit {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--rose-dark);
+        margin-bottom: 4px;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+
+      .ajuste-box p { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+      .ajuste-row { display: flex; gap: 8px; }
+      .ajuste-row input { background: #fff; }
+
+      .ajuste-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 11px; }
+      .ajuste-chip {
+        background: #fff;
+        border: 1px solid rgba(158, 104, 112, 0.35);
+        color: var(--rose-dark);
+        font-size: 11.5px;
+        border-radius: 999px;
+        padding: 5px 11px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        animation: stepIn 0.35s ease both;
+      }
+
+      .ajuste-sug { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+      .ajuste-sug button {
+        background: rgba(255, 255, 255, 0.8);
+        border: 1px solid rgba(158, 104, 112, 0.28);
+        color: var(--rose-dark);
+        font-size: 11px;
+        border-radius: 999px;
+        padding: 5px 10px;
+        cursor: pointer;
+        transition: all 0.16s ease;
+      }
+      .ajuste-sug button:hover { background: #fff; border-color: var(--rose); transform: translateY(-1px); }
+
+      .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+      .form-grid .full { grid-column: 1 / -1; }
+
+      .success-banner {
+        background: var(--verde-soft);
+        border: 1px solid rgba(27, 59, 43, 0.24);
+        border-radius: 18px;
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        animation: stepIn 0.4s ease both;
+      }
+
+      .micro-nota { font-size: 11.5px; color: var(--muted); margin-top: 12px; text-align: center; }
+
+      /* ============ TOAST E SELO ============ */
+      .toast {
+        position: fixed;
+        right: 22px;
+        bottom: 22px;
+        background: var(--verde);
+        color: #fff;
+        padding: 13px 18px;
+        border-radius: 14px;
+        font-size: 13.5px;
+        font-weight: 500;
+        box-shadow: 0 14px 32px rgba(27, 59, 43, 0.3);
+        opacity: 0;
+        transform: translateY(12px);
+        pointer-events: none;
+        transition: all 0.25s ease;
+        z-index: 95;
+        max-width: min(360px, calc(100vw - 44px));
+      }
+
+      .toast.show { opacity: 1; transform: translateY(0); }
+
+      .credito-dev {
+        position: fixed;
+        left: 20px;
+        bottom: 14px;
+        font-size: 11px;
+        color: var(--muted);
+        background: rgba(255, 255, 255, 0.92);
+        padding: 4px 12px;
+        border-radius: 999px;
+        z-index: 30;
+        pointer-events: none;
+        box-shadow: 0 2px 10px rgba(44, 33, 30, 0.08);
+      }
+
+      /* ============ RESPONSIVO ============ */
+      @media (max-width: 1020px) {
+        .studio-grid { grid-template-columns: 1fr; }
+        .palco { aspect-ratio: 1 / 1; }
+      }
+
+      @media (max-width: 720px) {
+        .container { padding: 0 16px; }
+        main { padding: 26px 0 90px; }
+        .header-note { display: none; }
+        .demo-bar { font-size: 11.5px; padding: 8px 14px; }
+        .demo-bar-left > span { display: none; }
+        .progress-wrap { top: 74px; padding: 11px 0 12px; }
+        .progress-pips { gap: 10px; }
+        .pip span { display: none; }
+        .choice-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+        .choice-img { aspect-ratio: 4 / 3; }
+        .choice-title { font-size: 15px; }
+        .palco { aspect-ratio: 4 / 5; }
+        .palco-card { padding: 10px; }
+        .resumo-card { padding: 18px; }
+        .form-grid { grid-template-columns: 1fr; }
+        .cartao-cena { width: 58%; }
+        .cartao-cena .cartao-txt { font-size: 17px; }
+        .hotspot { width: 26px; height: 26px; }
+        .hotspot .tag { font-size: 10.5px; padding: 5px 9px; }
+        .mimo { font-size: 10px; padding: 5px 10px 5px 7px; }
+        .mimo span.ico { font-size: 13px; }
+        .laco { width: 96px; }
+        .credito-dev { display: none; }
+        .step-actions { position: sticky; bottom: 0; background: color-mix(in srgb, var(--creme) 95%, transparent); backdrop-filter: blur(8px); margin: 24px -16px 0; padding: 14px 16px; border-top: 1px solid var(--borda); z-index: 20; }
+        .step-actions[data-nao-fixo] { position: static; background: none; backdrop-filter: none; margin: 18px 0 0; padding: 0; border-top: none; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.12s !important; scroll-behavior: auto !important; }
+        .hotspot::after { display: none; }
+      }
+      /* etiquetas perto das bordas abrem para dentro da foto */
+  .hotspot[data-layer="vela"] .tag, .hotspot[data-layer="caixa"] .tag { left: auto !important; right: -4px !important; transform: none !important; }
+  .hotspot[data-layer="chocolates"] .tag, .hotspot[data-layer="cartao"] .tag { left: -4px !important; right: auto !important; transform: none !important; }
+</style>
+  </head>
+  <body data-season="padrao">
+    <!-- BARRA DE DEMONSTRAÇÃO -->
+    <div class="demo-bar">
+      <div class="demo-bar-left">
+        <span class="demo-tag">Protótipo · Estúdio Sob Medida</span>
+        <span style="opacity: 0.88">Clima sazonal:</span>
+        <div class="season-switch" id="seasonSwitch">
+          <button class="season-btn active" data-season="padrao">🌸 Presentes</button>
+          <button class="season-btn" data-season="namorados">🌹 Namorados</button>
+          <button class="season-btn" data-season="natal">🎄 Natal</button>
+        </div>
+      </div>
+      <div class="demo-bar-right">
+        <a href="index.html" class="demo-link">← Voltar ao site</a>
+        <a href="../crm/index.html" class="demo-link-pill">Abrir CRM conectado →</a>
+      </div>
+    </div>
+
+    <!-- CABEÇALHO -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand">
+          <div class="brand-circle" aria-hidden="true">
+            <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="var(--rose-dark)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 21v-8" />
+              <path d="M12 13c-3 0-5.5-2.2-5.5-5.2 0-1.9 1.2-3.5 3-4.1C10.3 2.5 11.1 2 12 2s1.7.5 2.5 1.7c1.8.6 3 2.2 3 4.1 0 3-2.5 5.2-5.5 5.2Z" />
+              <path d="M12 17c-2.2 0-4-1.2-4.6-2.7" />
+              <path d="M12 16c2.2 0 4-1.2 4.6-2.7" />
+            </svg>
+          </div>
+          <div>
+            <div class="brand-name">Art Flor</div>
+            <div class="brand-since">Floricultura · Since 1991</div>
+          </div>
+        </a>
+
+        <div class="header-note">
+          Estúdio Sob Medida · <strong>as floristas montam exatamente o que você escolher aqui</strong>
+        </div>
+      </div>
+    </header>
+
+    <!-- BARRA DE PROGRESSO -->
+    <div class="progress-wrap">
+      <div class="container">
+        <div class="progress-head">
+          <div class="progress-step-label" id="progressLabel">Para qual ocasião ou evento?</div>
+          <div class="progress-count" id="progressCount">Passo 1 de 4</div>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="progress-pips" id="progressPips"></div>
+      </div>
+    </div>
+
+    <main>
+      <div class="container">
+        <!-- ============ PASSO 1: OCASIÃO ============ -->
+        <section class="step active" id="step1" aria-labelledby="t1">
+          <div class="step-head">
+            <span class="eyebrow">Passo 1 · Ocasião</span>
+            <h1 id="t1">Para qual <em>ocasião ou evento</em> são as flores?</h1>
+            <p>Toque na opção desejada e depois confirme para avançar — você pode trocar de ideia à vontade.</p>
+          </div>
+          <div class="choice-grid" id="gradeOcasioes"></div>
+          <div class="step-actions">
+            <a href="index.html" class="btn btn-ghost">← Voltar ao site</a>
+            <button type="button" class="btn btn-primary btn-lg" id="irPasso2" disabled>Confirmar ocasião e continuar →</button>
+          </div>
+        </section>
+
+        <!-- ============ PASSO 2: PALETA ============ -->
+        <section class="step" id="step2" aria-labelledby="t2">
+          <div class="step-head">
+            <span class="eyebrow">Passo 2 · Paleta</span>
+            <h1 id="t2">Qual <em>paleta de cores</em> você imagina?</h1>
+            <p id="subPasso2">Veja como a sua ocasião fica em cada paleta de cores. Selecione a favorita e confirme para continuar.</p>
+          </div>
+          <div class="choice-grid" id="gradePaletas"></div>
+          <div class="step-actions">
+            <button type="button" class="btn btn-ghost" data-voltar="1">← Voltar</button>
+            <button type="button" class="btn btn-primary btn-lg" id="irPasso3" disabled>Confirmar paleta e continuar →</button>
+          </div>
+        </section>
+
+        <!-- ============ PASSO 3: FLORES E PORTE (VISUAL AO VIVO) ============ -->
+        <section class="step" id="step3" aria-labelledby="t3">
+          <div class="step-head">
+            <span class="eyebrow">Passo 3 · Flores &amp; Porte</span>
+            <h1 id="t3">Veja e escolha suas <em>flores protagonistas</em> e o porte</h1>
+            <p>Selecione até 3 flores pelas fotos reais e ajuste o porte — acompanhe ao lado como a composição vai ficando.</p>
+          </div>
+
+          <div class="step3-grid">
+            <div>
+              <div class="block">
+                <span class="field-label">Flores protagonistas <span id="contFlores" style="color: var(--rose-dark)"></span></span>
+                <div class="flower-grid" id="gradeFlores"></div>
+                <div class="hint-inline" id="dicaFlores"></div>
+              </div>
+
+              <div class="block" style="margin-bottom: 0">
+                <span class="field-label">Porte da composição</span>
+                <div class="porte-grid" id="gradePortes"></div>
+              </div>
+            </div>
+
+            <!-- Prévia ao vivo do que está sendo montado no Passo 3 -->
+            <aside class="live-comp-card" aria-label="Prévia da composição em montagem">
+              <div class="live-stage">
+                <img class="live-bg" id="liveCompImg" src="img/hero-artflor.jpg" alt="Prévia ao vivo da composição" />
+                <div class="live-scale-badge" id="liveScaleBadge">Clássico Editorial · ~24 hastes</div>
+                <div class="live-flowers-strip">
+                  <div class="live-flower-thumbs" id="liveFlowerThumbs"></div>
+                  <div style="min-width: 0">
+                    <strong style="display: block; font-size: 12.5px; line-height: 1.2" id="liveFlowerNames">—</strong>
+                    <span style="display: block; font-size: 11px; color: var(--muted)" id="liveOcPal">—</span>
+                  </div>
+                </div>
+              </div>
+
+              <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px">
+                <div>
+                  <span style="font-size: 11.5px; color: var(--muted); display: block">Estimativa atual</span>
+                  <strong class="serif" id="liveCompPrice" style="font-size: 26px; color: var(--verde)">—</strong>
+                </div>
+                <span style="font-size: 12px; color: var(--rose-dark); font-weight: 600" id="livePorteDesc">—</span>
+              </div>
+            </aside>
+          </div>
+
+          <div class="step-actions">
+            <button type="button" class="btn btn-ghost" data-voltar="2">← Voltar</button>
+            <button type="button" class="btn btn-primary btn-lg" id="verPrevia">✦ Gerar prévia no Estúdio IA →</button>
+          </div>
+        </section>
+
+        <!-- ============ TRANSIÇÃO DA IA ============ -->
+        <section class="ia-loading" id="iaLoading" aria-live="polite">
+          <div>
+            <div class="bloom" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><b></b>
+            </div>
+            <h2>✨ IA Art Flor compondo a prévia do seu arranjo...</h2>
+            <p>Cruzando sua ocasião, sua paleta e o nosso acervo de composições reais.</p>
+            <div class="ia-checks" id="iaChecks">
+              <span>✓ Ocasião entendida</span>
+              <span>✓ Paleta harmonizada</span>
+              <span>✓ Volume e flores definidos</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ PASSO 4: ESTÚDIO VISUAL ============ -->
+        <section class="step" id="step4" aria-labelledby="t4">
+          <div class="step-head" style="max-width: 760px">
+            <span class="eyebrow">Passo 4 · Estúdio visual da IA</span>
+            <h1 id="t4">Olha, vai ficar <em>mais ou menos assim</em>.</h1>
+            <p>
+              Toque direto na foto para adicionar ou tirar elementos — fita, cartão manuscrito, caixa, chocolates,
+              vela, relicário e volume de flores. Tudo o que você mexer aqui chega organizado para as nossas floristas.
+            </p>
+          </div>
+
+          <div class="studio-grid">
+            <!-- COLUNA DA PRÉVIA -->
+            <div class="palco-card">
+              <div class="palco" id="palco">
+                <img class="cena" id="cenaImg" alt="Prévia da composição Art Flor" />
+                <div class="tint" id="cenaTint"></div>
+                <div class="vinheta" aria-hidden="true"></div>
+
+                <!-- Laço/acabamento realista (sempre visível e clicável para trocar cor) -->
+                <svg class="laco on" id="lacoSvg" style="--x: 50%; --y: 78%; width: 138px; cursor: pointer; pointer-events: auto" viewBox="0 0 140 94" fill="none" role="button" tabindex="0" aria-label="Trocar cor da fita" onclick="alternarCamada('fita')">
+                  <defs>
+                    <linearGradient id="ribbonShade" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34"/>
+                      <stop offset="100%" stop-color="#000000" stop-opacity="0.22"/>
+                    </linearGradient>
+                  </defs>
+                  <path id="lacoCauda1" d="M64 46C55 62 46 74 42 88" stroke-width="10" stroke-linecap="round" />
+                  <path id="lacoCauda2" d="M76 46C85 62 94 74 98 88" stroke-width="10" stroke-linecap="round" />
+                  <path id="lacoFitaE" d="M68 42C50 22 20 18 12 32C4 46 24 62 46 56C56 53 63 48 68 42Z" />
+                  <path id="lacoFitaD" d="M72 42C90 22 120 18 128 32C136 46 116 62 94 56C84 53 77 48 72 42Z" />
+                  <path d="M68 42C50 22 20 18 12 32C4 46 24 62 46 56C56 53 63 48 68 42Z" fill="url(#ribbonShade)"/>
+                  <path d="M72 42C90 22 120 18 128 32C136 46 116 62 94 56C84 53 77 48 72 42Z" fill="url(#ribbonShade)"/>
+                  <ellipse id="lacoNo" cx="70" cy="43" rx="11" ry="9.5" />
+                </svg>
+
+                <!-- Selo visual de Volume Luxo +30% -->
+                <div class="volume-seal" id="volumeSeal">✦ Volume Luxo +30%</div>
+
+                <!-- Cartão manuscrito sobre a cena -->
+                <div class="cartao-cena" id="cartaoCena">
+                  <div class="cartao-selo">Art Flor · Cartão manuscrito</div>
+                  <div class="cartao-txt" id="cartaoTxt">Com todo o meu carinho</div>
+                  <div class="cartao-ass">escrito à mão na loja ✿</div>
+                </div>
+
+                <!-- PROPS VISUAIS REAIS QUE APARECEM E SOMEM NA FOTO AO CLICAR -->
+                <!-- 1. Chocolates artesanais (foto real recortada com fundo transparente!) -->
+                <button type="button" class="prop-item prop-chocolates" id="mimoChocolates" onclick="alternarCamada('chocolates')" title="Clique para remover os chocolates">
+                  <img src="img/extra-chocolates.png" alt="Caixa de chocolates artesanais Art Flor" />
+                  <span class="prop-caption">Chocolates · clicar remove</span>
+                </button>
+
+                <!-- 2. Caixa rígida presenteável 3D realista com laço blush -->
+                <button type="button" class="prop-item prop-caixa" id="mimoCaixa" onclick="alternarCamada('caixa')" title="Clique para remover a caixa presenteável">
+                  <svg viewBox="0 0 180 165" fill="none" style="width:100%; height:auto">
+                    <defs>
+                      <linearGradient id="boxFront" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#FDF9F2"/><stop offset="100%" stop-color="#EAE0D2"/>
+                      </linearGradient>
+                      <linearGradient id="boxSide" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#E6DAC9"/><stop offset="100%" stop-color="#D2C2AE"/>
+                      </linearGradient>
+                      <linearGradient id="boxTop" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#FFFDF9"/><stop offset="100%" stop-color="#F2E9DC"/>
+                      </linearGradient>
+                    </defs>
+                    <polygon points="24,68 96,94 96,154 24,126" fill="url(#boxFront)" stroke="#D9CBB9" stroke-width="1"/>
+                    <polygon points="96,94 158,68 158,126 96,154" fill="url(#boxSide)" stroke="#CBBAA6" stroke-width="1"/>
+                    <polygon points="52,79 68,85 68,144 52,137" fill="#E8A9B5"/>
+                    <polygon points="120,84 136,77 136,136 120,143" fill="#D5909E"/>
+                    <polygon points="18,52 96,80 164,52 88,28" fill="url(#boxTop)" stroke="#DED1C0" stroke-width="1"/>
+                    <polygon points="18,52 96,80 96,96 18,68" fill="#F8F1E7" stroke="#D9CBB9" stroke-width="1"/>
+                    <polygon points="96,80 164,52 164,68 96,96" fill="#E3D6C4" stroke="#CBBAA6" stroke-width="1"/>
+                    <polygon points="48,40 128,67 142,61 62,35" fill="#F0B7C2"/>
+                    <polygon points="44,62 126,38 112,33 30,57" fill="#E8A9B5"/>
+                    <path d="M88 48C72 30 48 30 46 42C44 52 66 56 88 48Z" fill="#E8A9B5"/>
+                    <path d="M90 48C106 30 130 30 132 42C134 52 112 56 90 48Z" fill="#DB95A3"/>
+                    <ellipse cx="89" cy="48" rx="9" ry="7" fill="#C97D8C"/>
+                  </svg>
+                  <span class="prop-caption">Caixa presente · clicar remove</span>
+                </button>
+
+                <!-- 3. Vela aromática botânica em vidro fosco com chama acesa -->
+                <button type="button" class="prop-item prop-vela" id="mimoVela" onclick="alternarCamada('vela')" title="Clique para remover a vela aromática">
+                  <svg viewBox="0 0 120 150" fill="none" style="width:100%; height:auto">
+                    <defs>
+                      <radialGradient id="haloVela" cx="0.5" cy="0.28" r="0.45">
+                        <stop offset="0%" stop-color="#FFE49E" stop-opacity="0.88"/>
+                        <stop offset="55%" stop-color="#FFB957" stop-opacity="0.28"/>
+                        <stop offset="100%" stop-color="#FFB957" stop-opacity="0"/>
+                      </radialGradient>
+                      <linearGradient id="vidroVela" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#F7F1E8"/><stop offset="45%" stop-color="#FFFDF9"/><stop offset="100%" stop-color="#DFD3C3"/>
+                      </linearGradient>
+                    </defs>
+                    <circle cx="60" cy="42" r="46" fill="url(#haloVela)"/>
+                    <g class="vela-chama">
+                      <path d="M60 16C68 30 70 42 60 50C50 42 52 30 60 16Z" fill="#FF9E2C"/>
+                      <path d="M60 25C64 34 65 42 60 47C55 42 56 34 60 25Z" fill="#FFF3BD"/>
+                    </g>
+                    <rect x="59" y="48" width="2" height="8" fill="#3B2B24"/>
+                    <path d="M28 58H92L88 134C87.5 140 75 144 60 144C45 144 32.5 140 32 134L28 58Z" fill="url(#vidroVela)" stroke="#D5C6B2" stroke-width="1.4"/>
+                    <ellipse cx="60" cy="58" rx="32" ry="8" fill="#F4EAD9" stroke="#C69745" stroke-width="2.2"/>
+                    <rect x="38" y="84" width="44" height="30" rx="4" fill="#FAF6F1" stroke="#D9CBB9" stroke-width="1"/>
+                    <line x1="46" y1="95" x2="74" y2="95" stroke="#9E6870" stroke-width="1.6" stroke-linecap="round"/>
+                    <line x1="50" y1="103" x2="70" y2="103" stroke="#1B3B2B" stroke-width="1.3" stroke-linecap="round" opacity="0.7"/>
+                  </svg>
+                  <span class="prop-caption">Vela botânica · clicar remove</span>
+                </button>
+
+                <!-- 4. Relicário oval dourado para buquê de noiva -->
+                <button type="button" class="prop-item prop-relicario" id="mimoRelicario" onclick="alternarCamada('relicario')" title="Clique para remover o relicário">
+                  <svg viewBox="0 0 110 150" fill="none" style="width:100%; height:auto">
+                    <defs>
+                      <linearGradient id="goldLocket" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#FFF0C2"/><stop offset="42%" stop-color="#D4A64C"/><stop offset="100%" stop-color="#8C6320"/>
+                      </linearGradient>
+                    </defs>
+                    <path d="M55 8V46" stroke="#FAF2E8" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M55 34C40 22 24 24 26 35C28 44 44 43 55 34Z" fill="#F5E8D8" stroke="#DFCBB5" stroke-width="1"/>
+                    <path d="M55 34C70 22 86 24 84 35C82 44 66 43 55 34Z" fill="#EDE0CE" stroke="#DFCBB5" stroke-width="1"/>
+                    <circle cx="55" cy="48" r="6" stroke="url(#goldLocket)" stroke-width="3.5"/>
+                    <ellipse cx="55" cy="96" rx="34" ry="44" fill="url(#goldLocket)"/>
+                    <ellipse cx="55" cy="96" rx="26" ry="35" fill="#F9EFE3" stroke="#B88832" stroke-width="1.6"/>
+                    <path d="M55 110C45 102 39 95 39 88C39 82 44 78 49 78C52 78 54 80 55 82C56 80 58 78 61 78C66 78 71 82 71 88C71 95 65 102 55 110Z" fill="#D8A7B1" opacity="0.85"/>
+                    <ellipse cx="42" cy="74" rx="5" ry="12" transform="rotate(24 42 74)" fill="#fff" opacity="0.45"/>
+                  </svg>
+                  <span class="prop-caption">Relicário · clicar remove</span>
+                </button>
+
+                <div class="brilho" id="brilho" aria-hidden="true"></div>
+
+                <!-- Hotspots clicáveis -->
+                <button type="button" class="hotspot" data-layer="fita" style="--x: 50%; --y: 71%" aria-label="Fita e acabamento">
+                  <em></em><span class="tag" id="tagFita">Fita &amp; acabamento</span>
+                </button>
+                <button type="button" class="hotspot" data-layer="cartao" style="--x: 17%; --y: 88%" aria-label="Cartão manuscrito">
+                  <em></em><span class="tag" id="tagCartao">Cartão manuscrito</span>
+                </button>
+                <button type="button" class="hotspot" data-layer="caixa" style="--x: 86%; --y: 76%" aria-label="Caixa presenteável">
+                  <em></em><span class="tag" id="tagCaixa">Caixa presenteável</span>
+                </button>
+                <button type="button" class="hotspot" data-layer="chocolates" style="--x: 14%; --y: 41%" aria-label="Chocolates artesanais">
+                  <em></em><span class="tag" id="tagChocolates">Chocolates artesanais</span>
+                </button>
+                <button type="button" class="hotspot" data-layer="vela" style="--x: 89%; --y: 33%" aria-label="Vela aromática">
+                  <em></em><span class="tag" id="tagVela">Vela aromática</span>
+                </button>
+                <button type="button" class="hotspot" data-layer="relicario" style="--x: 32%; --y: 64%" aria-label="Relicário para noiva">
+                  <em></em><span class="tag" id="tagRelicario">Relicário p/ noiva</span>
+                </button>
+                <button type="button" class="hotspot" data-layer="volume" style="--x: 52%; --y: 25%" aria-label="Volume de flores">
+                  <em></em><span class="tag" id="tagVolume">Volume de flores</span>
+                </button>
+              </div>
+
+              <div class="palco-legend">
+                <div>
+                  <div class="titulo" id="palcoTitulo">—</div>
+                  <div class="dica">✦ <span id="palcoLegenda">composição de referência do nosso acervo</span></div>
+                </div>
+                <div class="dica">👆 toque nos pontos da foto</div>
+              </div>
+
+              <div class="camadas" id="camadas"></div>
+              <div class="cartao-input-wrap" id="cartaoInputWrap">
+                <input type="text" id="cartaoInput" maxlength="90" placeholder="Escreva aqui o que vai no cartão..." aria-label="Texto do cartão manuscrito" />
+              </div>
+            </div>
+
+            <!-- COLUNA DO RESUMO -->
+            <div>
+              <div class="resumo-card">
+                <h2>Deseja alterar algo?</h2>
+                <div class="sub">Dá para voltar em qualquer passo ou simplesmente pedir o ajuste em palavras — a IA entende.</div>
+
+                <div class="resumo-linhas" id="resumoLinhas"></div>
+
+                <div class="preco-box">
+                  <div>
+                    <div class="rot">Estimativa ilustrativa</div>
+                    <div class="val" id="precoVal">—</div>
+                    <div class="obs" id="precoObs">valor final confirmado pela florista no WhatsApp</div>
+                  </div>
+                  <div style="text-align: right">
+                    <div class="rot">Entrega</div>
+                    <div style="font-size: 12.5px; color: var(--muted)" id="entregaObs">Fortaleza · a combinar</div>
+                  </div>
+                </div>
+
+                <div class="ajuste-box">
+                  <div class="tit">✦ Pedir um ajuste à IA</div>
+                  <p>Ex.: "quero menos rosa e mais folhagem", "trocar por rosas vermelhas", "pode ser maior".</p>
+                  <form class="ajuste-row" id="ajusteForm">
+                    <input type="text" id="ajusteInput" placeholder="Escreva seu ajuste..." aria-label="Pedir um ajuste à IA" />
+                    <button type="submit" class="btn btn-primary btn-sm" style="flex-shrink: 0">Ajustar</button>
+                  </form>
+                  <div class="ajuste-sug" id="ajusteSug"></div>
+                  <div class="ajuste-chips" id="ajusteChips"></div>
+                </div>
+
+                <form id="finalForm">
+                  <div class="form-grid">
+                    <div class="full">
+                      <span class="field-label" style="margin-bottom: 7px">Seus dados para a florista</span>
+                    </div>
+                    <input type="text" id="fNome" placeholder="Seu nome" required />
+                    <input type="tel" id="fTel" placeholder="WhatsApp (85) 9...." required />
+                    <input type="text" class="full" id="fDataLocal" placeholder="Data e local (ex.: 24/12 · Meireles)" />
+                    <button type="submit" class="btn btn-primary btn-lg full" style="margin-top: 4px">
+                      Aprovar prévia e enviar para o CRM Art Flor →
+                    </button>
+                  </div>
+                  <div class="micro-nota">
+                    Nada é cobrado agora. Sua composição chega organizada no CRM da Art Flor e a florista confirma tudo com você.
+                  </div>
+                </form>
+
+                <div id="finalSuccess" style="display: none; margin-top: 16px"></div>
+              </div>
+
+              <div class="step-actions" data-nao-fixo style="margin-top: 18px; border: none; padding-top: 0">
+                <button type="button" class="btn btn-ghost" data-voltar="3">← Mudar flores e porte</button>
+                <button type="button" class="btn btn-outline btn-sm" id="recomecar">Recomeçar do zero</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="credito-dev">Desenvolvido por Hermano Portugal</div>
+
+    <script>
+      /* ===============================================================
+         ESTÚDIO ART FLOR · MONTAGEM SOB MEDIDA (PROTÓTIPO)
+         Mesma identidade e mesma ponte localStorage do site comercial.
+         =============================================================== */
+
+      const REDUZIR_MOVIMENTO = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      const OCASIOES = [
+        {
+          id: "Buquê Presente",
+          base: 240,
+          img: "img/presente-buque.jpg",
+          frente: "Buquês hoje",
+          tipo: "pedido",
+          sub: "Aniversário, agradecimento, “só porque sim”",
+        },
+        {
+          id: "Mesa de Jantar / Ceia",
+          base: 360,
+          img: "img/mesa-branco-verde.jpg",
+          frente: "Buquês hoje",
+          tipo: "pedido",
+          sub: "Centro de mesa baixo, com velas",
+        },
+        {
+          id: "Casamento / Mini Wedding",
+          base: 6500,
+          img: "img/casamento-artflor.jpg",
+          frente: "Casamentos",
+          tipo: "casamento",
+          sub: "Cerimônia, arco floral e mesa de doces",
+        },
+        {
+          id: "Formatura / Batizado",
+          base: 1400,
+          img: "img/hero-artflor.jpg",
+          frente: "Casamentos",
+          tipo: "casamento",
+          sub: "Celebração em família, com presença",
+        },
+        {
+          id: "Evento Corporativo",
+          base: 1650,
+          img: "img/corporativo-artflor.jpg",
+          frente: "Empresas",
+          tipo: "pedido",
+          sub: "Marca, recepção e ativação (ex.: shopping)",
+        },
+      ];
+
+      const PALETAS = [
+        { id: "blush", nome: "Blush & Marfim Art Flor", cores: ["#FAD6DC", "#FAF6F1", "#1B3B2B"], img: "img/hero-artflor.jpg", sub: "A assinatura da casa: delicada e luminosa" },
+        { id: "classico", nome: "Clássico Branco & Verde", cores: ["#FFFFFF", "#DCE5DC", "#1B3B2B"], img: "img/mesa-branco-verde.jpg", sub: "Atemporal, elegante, nunca erra" },
+        { id: "paixao", nome: "Paixão Vermelho & Vinho", cores: ["#8E1E26", "#5A131C", "#FAD6DC"], img: "img/hero-namorados.jpg", sub: "Romântica e intensa, com veludo" },
+        { id: "natal", nome: "Natal Pinho & Dourado", cores: ["#133024", "#8E1E26", "#C69745"], img: "img/hero-natal.jpg", sub: "Pinho, amarílis e brilho de festa" },
+        { id: "jardim", nome: "Jardim Solar & Coral", cores: ["#F4A582", "#FBE2B4", "#5E7A5F"], img: "img/jardim-coral.jpg", sub: "Alegre, colorida, cheia de vida" },
+      ];
+
+      const FLORES = [
+        { id: "Rosas Colombianas", img: "img/flor-rosa-colombiana.jpg", sub: "Pétalas aveludadas, porte clássico" },
+        { id: "Orquídeas Phalaenopsis", img: "img/flor-orquidea.jpg", sub: "Elegância arquitetônica e durável" },
+        { id: "Lírios Brancos", img: "img/flor-lirio.jpg", sub: "Perfume marcante e presença" },
+        { id: "Astromélias", img: "img/flor-astromelia.jpg", sub: "Delicadas, luminosas e leves" },
+        { id: "Lisianthus", img: "img/flor-lisianthus.jpg", sub: "Pétalas crespas super românticas" },
+        { id: "Amarílis & Pinho", img: "img/flor-amarilis-pinho.jpg", sub: "Clima festivo com pinho fresco" },
+      ];
+
+      const PORTES = [
+        { id: "Delicado / Mimo", mult: 0.85, sub: "~12 hastes · 25 cm", scale: 0.88, bars: 1 },
+        { id: "Clássico Editorial", mult: 1.0, sub: "~24 hastes · 38 cm", scale: 1.0, bars: 2 },
+        { id: "Luxo Imponente", mult: 1.45, sub: "~42 hastes · 55 cm", scale: 1.12, bars: 3 },
+        { id: "Decoração Completa", mult: 2.2, sub: "Ambiente / mesa inteira", scale: 1.18, bars: 4 },
+      ];
+
+      /* Foto específica por OCASIÃO × PALETA (Mesa de Jantar mostra 5 mesas reais nas 5 paletas!) */
+      function fotoPara(ocasiaoId, paletaId, luxo = false) {
+        if (ocasiaoId === "Mesa de Jantar / Ceia") {
+          const mesas = {
+            blush: "img/mesa-blush.jpg",
+            classico: "img/mesa-branco-verde.jpg",
+            paixao: "img/mesa-vinho.jpg",
+            natal: "img/mesa-natal.jpg",
+            jardim: "img/mesa-coral.jpg",
+          };
+          return mesas[paletaId] || "img/mesa-branco-verde.jpg";
+        }
+        if (ocasiaoId === "Casamento / Mini Wedding") {
+          if (paletaId === "blush") return "img/mesa-blush.jpg";
+          if (paletaId === "paixao") return "img/mesa-vinho.jpg";
+          if (paletaId === "natal") return "img/mesa-natal.jpg";
+          if (paletaId === "jardim") return "img/mesa-coral.jpg";
+          return "img/casamento-artflor.jpg";
+        }
+        if (ocasiaoId === "Evento Corporativo") {
+          if (paletaId === "natal") return "img/hero-natal.jpg";
+          if (paletaId === "classico") return "img/orquidea-casa-florida.jpg";
+          return "img/corporativo-artflor.jpg";
+        }
+        if (ocasiaoId === "Formatura / Batizado") {
+          const forms = {
+            blush: "img/hero-artflor.jpg",
+            classico: "img/mesa-branco-verde.jpg",
+            paixao: "img/buque-rosas-vermelhas.jpg",
+            natal: "img/hero-natal.jpg",
+            jardim: "img/jardim-coral.jpg",
+          };
+          return forms[paletaId] || "img/hero-artflor.jpg";
+        }
+        /* Buquê Presente */
+        if (paletaId === "paixao") return luxo ? "img/buque-rosas-vermelhas.jpg" : "img/hero-namorados.jpg";
+        if (paletaId === "natal") return "img/hero-natal.jpg";
+        if (paletaId === "jardim") return "img/jardim-coral.jpg";
+        if (paletaId === "classico") return "img/orquidea-casa-florida.jpg";
+        return "img/hero-artflor.jpg";
+      }
+
+      const FITAS = [
+        { id: "seda", nome: "Fita Seda Blush", cor: "#FAD6DC", no: "#E6A9B4", tint: "#FAD6DC", tintOp: 0.2 },
+        { id: "veludo", nome: "Veludo Vinho", cor: "#7B1E2E", no: "#5A131C", tint: "#7B1E2E", tintOp: 0.26 },
+        { id: "linho", nome: "Linho Cru", cor: "#E3D7C5", no: "#C9B79C", tint: "#E3D7C5", tintOp: 0.18 },
+        { id: "dourado", nome: "Dourado Natalino", cor: "#C69745", no: "#A57B2F", tint: "#C69745", tintOp: 0.24 },
+      ];
+
+      const MIMOS = {
+        caixa: { nome: "Caixa rígida presenteável", add: 45, ico: "🎁", el: "mimoCaixa" },
+        chocolates: { nome: "Chocolates artesanais", add: 65, ico: "🍫", el: "mimoChocolates" },
+        vela: { nome: "Vela aromática botânica", add: 55, ico: "🕯️", el: "mimoVela" },
+        relicario: { nome: "Relicário para noiva", add: 90, ico: "✦", el: "mimoRelicario" },
+      };
+
+      const ESTADO = {
+        passo: 1,
+        ocasiao: null,
+        paleta: null,
+        flores: ["Rosas Colombianas", "Orquídeas Phalaenopsis"],
+        porte: "Clássico Editorial",
+        fita: 0,
+        cartaoAtivo: false,
+        cartaoTexto: "Com todo o meu carinho",
+        mimos: { caixa: false, chocolates: false, vela: false, relicario: false },
+        volumeLuxo: false,
+        ajustes: [],
+        fotoForcada: null,
+        enviado: false,
+      };
+
+      const PASSOS = [
+        { n: 1, rotulo: "Para qual ocasião ou evento?", curto: "Ocasião" },
+        { n: 2, rotulo: "Qual paleta de cores você imagina?", curto: "Paleta" },
+        { n: 3, rotulo: "Flores protagonistas e porte", curto: "Flores & Porte" },
+        { n: 4, rotulo: "Estúdio visual da IA Art Flor", curto: "Prévia" },
+      ];
+
+      /* ======================= UTILIDADES ======================= */
+      function brl(v) {
+        return Math.round(v).toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
+      }
+
+      function esc(s) {
+        return String(s == null ? "" : s).replace(/[&<>"']/g, (c) =>
+          ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+        );
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(window.__t);
+        window.__t = setTimeout(() => el.classList.remove("show"), 3600);
+      }
+
+      function ocasiaoAtual() {
+        return OCASIOES.find((o) => o.id === ESTADO.ocasiao) || OCASIOES[0];
+      }
+
+      function paletaAtual() {
+        return PALETAS.find((p) => p.id === ESTADO.paleta) || PALETAS[0];
+      }
+
+      function porteAtual() {
+        return PORTES.find((p) => p.id === ESTADO.porte) || PORTES[1];
+      }
+
+      function ehEvento() {
+        const oc = ocasiaoAtual();
+        return oc.base >= 1400;
+      }
+
+      /* ======================= SAZONALIDADE ======================= */
+      function applySeason(seasonKey, announce = true) {
+        document.body.dataset.season = seasonKey;
+        document.querySelectorAll("#seasonSwitch .season-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.season === seasonKey);
+        });
+        if (announce) {
+          const nomes = { padrao: "Presentes (Padrão)", namorados: "Dia dos Namorados 🌹", natal: "Natal Art Flor 🎄" };
+          showToast("Clima sazonal ativado: " + (nomes[seasonKey] || seasonKey));
+        }
+      }
+
+      document.querySelectorAll("#seasonSwitch .season-btn").forEach((btn) => {
+        btn.addEventListener("click", () => applySeason(btn.dataset.season, true));
+      });
+
+      /* ======================= PROGRESSO E NAVEGAÇÃO ======================= */
+      function renderProgresso() {
+        document.getElementById("progressFill").style.width = (ESTADO.passo / 4) * 100 + "%";
+        document.getElementById("progressLabel").textContent = PASSOS[ESTADO.passo - 1].rotulo;
+        document.getElementById("progressCount").textContent = "Passo " + ESTADO.passo + " de 4";
+
+        document.getElementById("progressPips").innerHTML = PASSOS.map((p) => {
+          const done = p.n < ESTADO.passo;
+          const cur = p.n === ESTADO.passo;
+          return (
+            '<button type="button" class="pip ' +
+            (done ? "done" : "") +
+            (cur ? " current" : "") +
+            '" data-ir="' +
+            p.n +
+            '"><i>' +
+            (done ? "✓" : p.n) +
+            "</i><span>" +
+            esc(p.curto) +
+            "</span></button>"
+          );
+        }).join("");
+      }
+
+      function irParaPasso(n, { rolar = true } = {}) {
+        if (n === 4 && (!ESTADO.ocasiao || !ESTADO.paleta)) return;
+        ESTADO.passo = n;
+        document.querySelectorAll(".step").forEach((s) => s.classList.remove("active"));
+        document.getElementById("step" + n).classList.add("active");
+        renderProgresso();
+        if (n === 4) renderEstudio();
+        if (rolar) window.scrollTo({ top: 0, behavior: REDUZIR_MOVIMENTO ? "auto" : "smooth" });
+      }
+
+      document.getElementById("progressPips").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-ir]");
+        if (!btn || !btn.classList.contains("done")) return;
+        irParaPasso(Number(btn.dataset.ir));
+      });
+
+      document.querySelectorAll("[data-voltar]").forEach((b) => {
+        b.addEventListener("click", () => irParaPasso(Number(b.dataset.voltar)));
+      });
+
+      /* ======================= PASSO 1 · OCASIÕES (SEM AUTO-AVANÇO) ======================= */
+      function renderOcasioes() {
+        document.getElementById("gradeOcasioes").innerHTML = OCASIOES.map(
+          (o) => `
+          <button type="button" class="choice ${ESTADO.ocasiao === o.id ? "selected" : ""}" data-ocasiao="${esc(o.id)}">
+            <img class="choice-img" src="${o.img}" alt="${esc(o.id)}" loading="lazy" />
+            <span class="choice-check" aria-hidden="true">✓</span>
+            <div class="choice-body">
+              <div class="choice-title">${esc(o.id)}</div>
+              <div class="choice-sub">${esc(o.sub)}</div>
+            </div>
+          </button>`,
+        ).join("");
+        const btn = document.getElementById("irPasso2");
+        if (btn) {
+          btn.disabled = !ESTADO.ocasiao;
+          btn.textContent = ESTADO.ocasiao ? `Confirmar "${ESTADO.ocasiao}" e continuar →` : "Confirmar ocasião e continuar →";
+        }
+      }
+
+      document.getElementById("gradeOcasioes").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-ocasiao]");
+        if (!btn) return;
+        escolherOcasiao(btn.dataset.ocasiao, false);
+      });
+
+      document.getElementById("irPasso2").addEventListener("click", () => {
+        if (!ESTADO.ocasiao) return;
+        irParaPasso(2);
+      });
+
+      function escolherOcasiao(id, avancar) {
+        ESTADO.ocasiao = id;
+        ESTADO.fotoForcada = null;
+        if (id === "Casamento / Mini Wedding") ESTADO.porte = "Decoração Completa";
+        else if (ESTADO.porte === "Decoração Completa") ESTADO.porte = "Clássico Editorial";
+        renderOcasioes();
+        renderPaletas();
+        renderFloresEPorte();
+        preCarregarFotos();
+        if (avancar) irParaPasso(2);
+      }
+
+      /* ======================= PASSO 2 · PALETAS (FOTOS DA OCASIÃO ESCOLHIDA, SEM AUTO-AVANÇO) ======================= */
+      function renderPaletas() {
+        const ocId = ESTADO.ocasiao || "Buquê Presente";
+        const t2 = document.getElementById("t2");
+        if (t2 && ESTADO.ocasiao) {
+          t2.innerHTML = `Qual <em>paleta de cores</em> para ${esc(ESTADO.ocasiao)}?`;
+        }
+        document.getElementById("gradePaletas").innerHTML = PALETAS.map((p) => {
+          const imgPaleta = fotoPara(ocId, p.id, false);
+          return `
+          <button type="button" class="choice ${ESTADO.paleta === p.id ? "selected" : ""}" data-paleta="${esc(p.id)}">
+            <img class="choice-img" src="${imgPaleta}" alt="${esc(ocId)} na paleta ${esc(p.nome)}" loading="lazy" />
+            <span class="choice-check" aria-hidden="true">✓</span>
+            <div class="choice-body">
+              <div class="choice-palette-top">
+                <span class="swatch-dots">${p.cores.map((c) => `<i style="background:${c}"></i>`).join("")}</span>
+              </div>
+              <div class="choice-title">${esc(p.nome)}</div>
+              <div class="choice-sub">${esc(p.sub)}</div>
+            </div>
+          </button>`;
+        }).join("");
+        const btn3 = document.getElementById("irPasso3");
+        btn3.disabled = !ESTADO.paleta;
+        const pal = PALETAS.find((x) => x.id === ESTADO.paleta);
+        btn3.textContent = pal ? `Confirmar "${pal.nome}" e continuar →` : "Confirmar paleta e continuar →";
+      }
+
+      document.getElementById("gradePaletas").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-paleta]");
+        if (!btn) return;
+        ESTADO.paleta = btn.dataset.paleta;
+        ESTADO.fotoForcada = null;
+        if (ESTADO.paleta === "natal") ESTADO.fita = 3;
+        else if (ESTADO.paleta === "paixao") ESTADO.fita = 1;
+        else if (ESTADO.paleta === "classico") ESTADO.fita = 2;
+        else ESTADO.fita = 0;
+        renderPaletas();
+        renderFloresEPorte();
+        preCarregarFotos();
+      });
+
+      document.getElementById("irPasso3").addEventListener("click", () => {
+        if (!ESTADO.paleta) return;
+        irParaPasso(3);
+      });
+
+      /* ======================= PASSO 3 · FLORES COM FOTOS REAIS + PORTE AO VIVO ======================= */
+      function renderFloresEPorte() {
+        document.getElementById("gradeFlores").innerHTML = FLORES.map(
+          (f) => `
+          <button type="button" class="flower-card ${ESTADO.flores.includes(f.id) ? "active" : ""}" data-flor="${esc(f.id)}">
+            <img src="${f.img}" alt="${esc(f.id)}" loading="lazy" />
+            <span class="f-check" aria-hidden="true">✓</span>
+            <div class="f-body">
+              <div class="f-name">${esc(f.id)}</div>
+              <div class="f-sub">${esc(f.sub)}</div>
+            </div>
+          </button>`,
+        ).join("");
+
+        document.getElementById("contFlores").textContent = "(" + ESTADO.flores.length + " de 3 selecionadas)";
+        document.getElementById("dicaFlores").innerHTML =
+          ESTADO.flores.length >= 3
+            ? "Trio fechado — clicar em outra flor substitui a mais antiga. <strong>Combinação pronta!</strong>"
+            : "Clique nas fotos para escolher mais " + (3 - ESTADO.flores.length) + " flor(es), ou siga assim.";
+
+        document.getElementById("gradePortes").innerHTML = PORTES.map(
+          (p) => `
+          <button type="button" class="porte-card ${ESTADO.porte === p.id ? "active" : ""}" data-porte="${esc(p.id)}">
+            <span class="porte-bars" aria-hidden="true">
+              <i style="height:8px" class="${p.bars >= 1 ? "lit" : ""}"></i>
+              <i style="height:14px" class="${p.bars >= 2 ? "lit" : ""}"></i>
+              <i style="height:20px" class="${p.bars >= 3 ? "lit" : ""}"></i>
+              <i style="height:26px" class="${p.bars >= 4 ? "lit" : ""}"></i>
+            </span>
+            <span>
+              <strong>${esc(p.id)}</strong>
+              <span>${esc(p.sub)}</span>
+            </span>
+          </button>`,
+        ).join("");
+
+        /* Atualiza prévia ao vivo do Passo 3 */
+        const oc = ocasiaoAtual();
+        const pal = paletaAtual();
+        const pt = porteAtual();
+        const liveImg = document.getElementById("liveCompImg");
+        if (liveImg) {
+          liveImg.src = fotoPara(oc.id, pal.id, pt.bars >= 3);
+          liveImg.style.transform = `scale(${pt.scale})`;
+        }
+        const badge = document.getElementById("liveScaleBadge");
+        if (badge) badge.textContent = `${pt.id} · ${pt.sub}`;
+
+        const thumbs = document.getElementById("liveFlowerThumbs");
+        if (thumbs) {
+          thumbs.innerHTML = ESTADO.flores
+            .map((nome) => {
+              const f = FLORES.find((x) => x.id === nome);
+              return f ? `<img src="${f.img}" alt="${esc(f.id)}" title="${esc(f.id)}" />` : "";
+            })
+            .join("");
+        }
+        const fn = document.getElementById("liveFlowerNames");
+        if (fn) fn.textContent = ESTADO.flores.join(" · ");
+        const op = document.getElementById("liveOcPal");
+        if (op) op.textContent = `${oc.id} · ${pal.nome}`;
+        const pr = document.getElementById("liveCompPrice");
+        if (pr) pr.textContent = (ehEvento() ? "A partir de " : "") + brl(calcularPreco());
+        const pd = document.getElementById("livePorteDesc");
+        if (pd) pd.textContent = pt.sub;
+      }
+
+      document.getElementById("gradeFlores").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-flor]");
+        if (!btn) return;
+        const f = btn.dataset.flor;
+        if (ESTADO.flores.includes(f)) {
+          if (ESTADO.flores.length === 1) {
+            showToast("Deixe pelo menos uma flor protagonista 🌿");
+            return;
+          }
+          ESTADO.flores = ESTADO.flores.filter((x) => x !== f);
+        } else {
+          if (ESTADO.flores.length >= 3) ESTADO.flores.shift();
+          ESTADO.flores.push(f);
+        }
+        renderFloresEPorte();
+      });
+
+      document.getElementById("gradePortes").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-porte]");
+        if (!btn) return;
+        ESTADO.porte = btn.dataset.porte;
+        renderFloresEPorte();
+      });
+
+      /* ======================= TRANSIÇÃO DA IA ======================= */
+      document.getElementById("verPrevia").addEventListener("click", () => {
+        if (!ESTADO.ocasiao) return irParaPasso(1);
+        if (!ESTADO.paleta) return irParaPasso(2);
+        rodarTransicao();
+      });
+
+      function rodarTransicao() {
+        document.querySelectorAll(".step").forEach((s) => s.classList.remove("active"));
+        const box = document.getElementById("iaLoading");
+        box.classList.add("active");
+        window.scrollTo({ top: 0, behavior: REDUZIR_MOVIMENTO ? "auto" : "smooth" });
+
+        const checks = document.querySelectorAll("#iaChecks span");
+        checks.forEach((c) => c.classList.remove("on"));
+        const total = REDUZIR_MOVIMENTO ? 320 : 1100;
+        checks.forEach((c, i) => setTimeout(() => c.classList.add("on"), (total / 4) * (i + 1)));
+
+        setTimeout(() => {
+          box.classList.remove("active");
+          irParaPasso(4, { rolar: false });
+          dispararBrilho();
+        }, total);
+      }
+
+      /* ======================= FOTO DA PRÉVIA (USA OCASIÃO × PALETA REAL) ======================= */
+      function fotoDaPrevia() {
+        if (ESTADO.fotoForcada) return ESTADO.fotoForcada;
+        const oc = ocasiaoAtual();
+        const pal = paletaAtual();
+        return fotoPara(oc.id, pal.id, ESTADO.volumeLuxo);
+      }
+
+      function preCarregarFotos() {
+        [fotoDaPrevia(), "img/buque-rosas-vermelhas.jpg", "img/presente-buque.jpg"].forEach((src) => {
+          const im = new Image();
+          im.src = src;
+        });
+      }
+
+      function trocarFoto() {
+        const img = document.getElementById("cenaImg");
+        const nova = fotoDaPrevia();
+        if (img.getAttribute("src") === nova) return;
+        const palco = document.getElementById("palco");
+        palco.classList.add("swapping");
+        setTimeout(
+          () => {
+            img.src = nova;
+            palco.classList.remove("swapping");
+          },
+          REDUZIR_MOVIMENTO ? 20 : 260,
+        );
+      }
+
+      function dispararBrilho() {
+        const b = document.getElementById("brilho");
+        b.classList.remove("run");
+        void b.offsetWidth;
+        b.classList.add("run");
+      }
+
+      /* ======================= PREÇO ======================= */
+      function calcularPreco() {
+        const oc = ocasiaoAtual();
+        const pt = porteAtual();
+        const extras = Object.keys(MIMOS).reduce((s, k) => s + (ESTADO.mimos[k] ? MIMOS[k].add : 0), 0);
+        const floresAdd = Math.max(0, ESTADO.flores.length - 1) * (oc.base > 1000 ? 350 : 35);
+        const volume = ESTADO.volumeLuxo ? 1.3 : 1;
+        return Math.round((oc.base * pt.mult * volume + floresAdd + extras) / 5) * 5;
+      }
+
+      /* ======================= ESTÚDIO (PASSO 4) ======================= */
+      function renderEstudio() {
+        const oc = ocasiaoAtual();
+        const pal = paletaAtual();
+
+        trocarFoto();
+        document.getElementById("palcoTitulo").textContent = oc.id + " · " + ESTADO.porte + (ESTADO.volumeLuxo ? " (Luxo +30%)" : "");
+        document.getElementById("palcoLegenda").textContent = pal.nome + " · composição de referência do nosso acervo";
+
+        /* Fita e acabamento — SEMPRE visível em qualquer ocasião */
+        const fita = FITAS[ESTADO.fita];
+        ["lacoFitaE", "lacoFitaD", "lacoNo"].forEach((id) => {
+          const el = document.getElementById(id);
+          el.setAttribute("fill", id === "lacoNo" ? fita.no : fita.cor);
+        });
+        ["lacoCauda1", "lacoCauda2"].forEach((id) => {
+          const el = document.getElementById(id);
+          el.setAttribute("stroke", fita.cor);
+          el.setAttribute("fill", "none");
+        });
+        document.getElementById("lacoSvg").classList.add("on");
+        const tint = document.getElementById("cenaTint");
+        tint.style.background = fita.tint;
+        tint.style.opacity = String(fita.tintOp);
+        document.getElementById("tagFita").textContent = fita.nome;
+
+        /* Volume Luxo +30% — zoom e selo visual na cena */
+        document.getElementById("palco").classList.toggle("luxo-on", !!ESTADO.volumeLuxo);
+        const vs = document.getElementById("volumeSeal");
+        if (vs) vs.classList.toggle("on", !!ESTADO.volumeLuxo);
+
+        /* Cartão manuscrito */
+        const cartao = document.getElementById("cartaoCena");
+        cartao.classList.toggle("on", ESTADO.cartaoAtivo);
+        document.getElementById("cartaoTxt").textContent = ESTADO.cartaoTexto || "Com todo o meu carinho";
+        document.getElementById("cartaoInputWrap").classList.toggle("on", ESTADO.cartaoAtivo);
+        document.getElementById("tagCartao").textContent = ESTADO.cartaoAtivo ? "Cartão escrito à mão ✓" : "Cartão manuscrito (cortesia)";
+
+        /* Mimos */
+        Object.keys(MIMOS).forEach((k) => {
+          document.getElementById(MIMOS[k].el).classList.toggle("on", !!ESTADO.mimos[k]);
+          const tag = document.getElementById("tag" + k.charAt(0).toUpperCase() + k.slice(1));
+          if (tag) tag.textContent = (ESTADO.mimos[k] ? "✓ " : "+ ") + MIMOS[k].nome + " (" + brl(MIMOS[k].add) + ")";
+        });
+
+        document.getElementById("tagVolume").textContent = ESTADO.volumeLuxo ? "Volume Luxo +30% ✓" : "Deixar +30% mais encorpado";
+
+        /* Hotspots ligados */
+        document.querySelectorAll(".hotspot").forEach((h) => {
+          const l = h.dataset.layer;
+          const on =
+            l === "fita"
+              ? true
+              : l === "cartao"
+                ? ESTADO.cartaoAtivo
+                : l === "volume"
+                  ? ESTADO.volumeLuxo
+                  : !!ESTADO.mimos[l];
+          h.classList.toggle("on", !!on);
+        });
+
+        renderCamadas();
+        renderResumo();
+      }
+
+      function renderCamadas() {
+        const fita = FITAS[ESTADO.fita];
+        const destaqueRelicario = ESTADO.ocasiao === "Casamento / Mini Wedding" || ESTADO.ocasiao === "Buquê Presente";
+
+        const itens = [
+          {
+            layer: "fita",
+            ico: "🎀",
+            nome: "Fita & acabamento",
+            estado: fita.nome + " · tocar troca",
+            on: true,
+          },
+          {
+            layer: "cartao",
+            ico: "✍️",
+            nome: "Cartão manuscrito",
+            estado: ESTADO.cartaoAtivo ? "Na cena · cortesia" : "Adicionar (cortesia)",
+            on: ESTADO.cartaoAtivo,
+          },
+          {
+            layer: "caixa",
+            ico: MIMOS.caixa.ico,
+            nome: "Caixa presenteável",
+            estado: ESTADO.mimos.caixa ? "Adicionada · +R$ 45" : "Adicionar +R$ 45",
+            on: ESTADO.mimos.caixa,
+          },
+          {
+            layer: "chocolates",
+            ico: MIMOS.chocolates.ico,
+            nome: "Chocolates artesanais",
+            estado: ESTADO.mimos.chocolates ? "Adicionados · +R$ 65" : "Adicionar +R$ 65",
+            on: ESTADO.mimos.chocolates,
+          },
+          {
+            layer: "vela",
+            ico: MIMOS.vela.ico,
+            nome: "Vela botânica",
+            estado: ESTADO.mimos.vela ? "Adicionada · +R$ 55" : "Adicionar +R$ 55",
+            on: ESTADO.mimos.vela,
+          },
+          {
+            layer: "relicario",
+            ico: MIMOS.relicario.ico,
+            nome: "Relicário p/ noiva",
+            estado: ESTADO.mimos.relicario ? "Adicionado · +R$ 90" : "Adicionar +R$ 90",
+            on: ESTADO.mimos.relicario,
+            destaque: destaqueRelicario && !ESTADO.mimos.relicario,
+          },
+          {
+            layer: "volume",
+            ico: "🌿",
+            nome: "Volume de flores",
+            estado: ESTADO.volumeLuxo ? "Luxo · +30% encorpado" : "Clássica · tocar p/ Luxo",
+            on: ESTADO.volumeLuxo,
+          },
+        ];
+
+        document.getElementById("camadas").innerHTML = itens
+          .map(
+            (i) => `
+          <button type="button" class="camada ${i.on ? "on" : ""} ${i.destaque ? "destaque" : ""}" data-layer="${i.layer}">
+            <span class="ico">${i.ico}</span>
+            <span>
+              <span class="nome">${esc(i.nome)}</span>
+              <span class="estado">${esc(i.estado)}</span>
+            </span>
+          </button>`,
+          )
+          .join("");
+      }
+
+      function renderResumo() {
+        const oc = ocasiaoAtual();
+        const pal = paletaAtual();
+        const preco = calcularPreco();
+        const mimosAtivos = Object.keys(MIMOS).filter((k) => ESTADO.mimos[k]);
+
+        const linhas = [
+          { rot: "Ocasião", val: oc.id, ir: 1 },
+          { rot: "Paleta", val: pal.nome, ir: 2 },
+          { rot: "Flores", val: ESTADO.flores.join(", "), ir: 3 },
+          { rot: "Porte", val: ESTADO.porte + (ESTADO.volumeLuxo ? " · Luxo +30%" : ""), ir: 3 },
+          { rot: "Fita", val: FITAS[ESTADO.fita].nome },
+          {
+            rot: "Mimos",
+            val: mimosAtivos.length ? mimosAtivos.map((k) => MIMOS[k].nome).join(", ") : "Nenhum",
+          },
+          {
+            rot: "Cartão",
+            val: ESTADO.cartaoAtivo ? "“" + (ESTADO.cartaoTexto || "Com todo o meu carinho") + "”" : "Sem cartão",
+          },
+        ];
+
+        document.getElementById("resumoLinhas").innerHTML = linhas
+          .map(
+            (l) => `
+          <div>
+            <span>${esc(l.rot)}</span>
+            <strong>${esc(l.val)}${l.ir ? ` <button type="button" class="editar" data-ir-resumo="${l.ir}">trocar</button>` : ""}</strong>
+          </div>`,
+          )
+          .join("");
+
+        document.getElementById("precoVal").textContent = (ehEvento() ? "a partir de " : "") + brl(preco);
+        document.getElementById("precoObs").textContent = ehEvento()
+          ? "projeto fechado após a visita técnica"
+          : "valor final confirmado pela florista";
+        document.getElementById("entregaObs").textContent = ehEvento()
+          ? "Montagem no local · Fortaleza"
+          : "Entrega hoje em Fortaleza";
+
+        /* Sugestões rápidas de ajuste, conforme a escolha atual */
+        const sugs = [];
+        if (pal.id !== "paixao") sugs.push("trocar por rosas vermelhas");
+        if (pal.id !== "classico") sugs.push("quero menos rosa e mais folhagem");
+        if (!ESTADO.volumeLuxo) sugs.push("pode ser maior");
+        else sugs.push("deixa mais discreto");
+        if (!ESTADO.mimos.chocolates) sugs.push("põe chocolates");
+        document.getElementById("ajusteSug").innerHTML = sugs
+          .slice(0, 4)
+          .map((s) => `<button type="button" data-sug="${esc(s)}">${esc(s)}</button>`)
+          .join("");
+
+        document.getElementById("ajusteChips").innerHTML = ESTADO.ajustes
+          .map((a) => `<span class="ajuste-chip">✓ ${esc(a)}</span>`)
+          .join("");
+      }
+
+      document.getElementById("resumoLinhas").addEventListener("click", (e) => {
+        const b = e.target.closest("[data-ir-resumo]");
+        if (!b) return;
+        irParaPasso(Number(b.dataset.irResumo));
+      });
+
+      /* ======================= CLIQUES NAS CAMADAS (FOTO + BARRA) ======================= */
+      function alternarCamada(layer) {
+        if (layer === "fita") {
+          ESTADO.fita = (ESTADO.fita + 1) % FITAS.length;
+          showToast("Acabamento: " + FITAS[ESTADO.fita].nome);
+        } else if (layer === "cartao") {
+          ESTADO.cartaoAtivo = !ESTADO.cartaoAtivo;
+          if (ESTADO.cartaoAtivo) {
+            setTimeout(() => {
+              const inp = document.getElementById("cartaoInput");
+              inp.value = ESTADO.cartaoTexto;
+              inp.focus();
+              inp.select();
+            }, 120);
+            showToast("Cartão na cena — escreva o que vai nele ✍️");
+          } else {
+            showToast("Cartão retirado da composição");
+          }
+        } else if (layer === "volume") {
+          ESTADO.volumeLuxo = !ESTADO.volumeLuxo;
+          ESTADO.fotoForcada = null;
+          showToast(ESTADO.volumeLuxo ? "Versão Luxo: +30% mais encorpada 🌿" : "De volta à versão clássica");
+        } else if (MIMOS[layer]) {
+          ESTADO.mimos[layer] = !ESTADO.mimos[layer];
+          ESTADO.fotoForcada = null;
+          showToast(
+            (ESTADO.mimos[layer] ? "Adicionado: " : "Removido: ") +
+              MIMOS[layer].nome +
+              (ESTADO.mimos[layer] ? " (+" + brl(MIMOS[layer].add) + ")" : ""),
+          );
+        } else {
+          return;
+        }
+        renderEstudio();
+        dispararBrilho();
+      }
+
+      document.getElementById("palco").addEventListener("click", (e) => {
+        const h = e.target.closest(".hotspot");
+        if (!h) return;
+        alternarCamada(h.dataset.layer);
+      });
+
+      document.getElementById("camadas").addEventListener("click", (e) => {
+        const c = e.target.closest("[data-layer]");
+        if (!c) return;
+        alternarCamada(c.dataset.layer);
+      });
+
+      document.getElementById("cartaoInput").addEventListener("input", (e) => {
+        ESTADO.cartaoTexto = e.target.value;
+        document.getElementById("cartaoTxt").textContent = e.target.value || "Com todo o meu carinho";
+        renderResumo();
+      });
+
+      /* ======================= "PEDIR UM AJUSTE À IA" ======================= */
+      function interpretarAjuste(textoOriginal) {
+        const t = textoOriginal
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[̀-ͯ]/g, "");
+        const feitos = [];
+
+        const trocaPaleta = (id, rotulo) => {
+          if (ESTADO.paleta !== id) {
+            ESTADO.paleta = id;
+            ESTADO.fotoForcada = null;
+            feitos.push("paleta trocada para " + rotulo);
+          }
+        };
+
+        if (/(vermelh|paixao|vinho|rosas colombianas vermelh)/.test(t)) {
+          trocaPaleta("paixao", "Paixão Vermelho & Vinho");
+          if (!ESTADO.flores.includes("Rosas Colombianas")) {
+            if (ESTADO.flores.length >= 3) ESTADO.flores.shift();
+            ESTADO.flores.push("Rosas Colombianas");
+            feitos.push("rosas colombianas no protagonismo");
+          }
+          ESTADO.fita = 1;
+        }
+        if (/(menos rosa|mais folhagem|mais verde|branco e verde|classic|sobrio|sobria|minimal)/.test(t)) {
+          trocaPaleta("classico", "Clássico Branco & Verde");
+          feitos.push("mais folhagem e menos rosa");
+        }
+        if (/(natal|pinho|dourad|ceia)/.test(t)) {
+          trocaPaleta("natal", "Natal Pinho & Dourado");
+          ESTADO.fita = 3;
+        }
+        if (/(coral|colorid|alegre|amarel|laranja|solar|girassol|primaver)/.test(t)) {
+          trocaPaleta("jardim", "Jardim Solar & Coral");
+        }
+        if (/(blush|marfim|delicad|rosa claro|suave|romantic)/.test(t) && !/menos rosa/.test(t)) {
+          trocaPaleta("blush", "Blush & Marfim Art Flor");
+          ESTADO.fita = 0;
+        }
+        if (/(maior|mais flores|encorpad|luxo|imponente|volumoso|caprich|exager)/.test(t) && !ESTADO.volumeLuxo) {
+          ESTADO.volumeLuxo = true;
+          feitos.push("volume Luxo (+30%)");
+        }
+        if (/(menor|discret|simples|economic|mais barato|enxut|clean)/.test(t)) {
+          if (ESTADO.volumeLuxo) {
+            ESTADO.volumeLuxo = false;
+            feitos.push("volume clássico de novo");
+          }
+          if (ESTADO.porte === "Luxo Imponente") {
+            ESTADO.porte = "Clássico Editorial";
+            feitos.push("porte clássico editorial");
+          }
+        }
+        if (/(caixa|presente rigid|embalagem)/.test(t) && !ESTADO.mimos.caixa) {
+          ESTADO.mimos.caixa = true;
+          feitos.push("caixa presenteável (+R$ 45)");
+        }
+        if (/(chocolate|bombom|trufa)/.test(t) && !ESTADO.mimos.chocolates) {
+          ESTADO.mimos.chocolates = true;
+          feitos.push("chocolates artesanais (+R$ 65)");
+        }
+        if (/(vela|aroma|perfum)/.test(t) && !ESTADO.mimos.vela) {
+          ESTADO.mimos.vela = true;
+          feitos.push("vela aromática (+R$ 55)");
+        }
+        if (/(relicari|noiva|lembranca de familia)/.test(t) && !ESTADO.mimos.relicario) {
+          ESTADO.mimos.relicario = true;
+          feitos.push("relicário para noiva (+R$ 90)");
+        }
+        if (/(cartao|cartinha|escrever|mensagem|dedicatoria|bilhete)/.test(t) && !ESTADO.cartaoAtivo) {
+          ESTADO.cartaoAtivo = true;
+          feitos.push("cartão manuscrito na cena");
+        }
+        if (/(orquide)/.test(t) && !ESTADO.flores.includes("Orquídeas Phalaenopsis")) {
+          if (ESTADO.flores.length >= 3) ESTADO.flores.shift();
+          ESTADO.flores.push("Orquídeas Phalaenopsis");
+          feitos.push("orquídeas phalaenopsis");
+        }
+        if (/(lirio)/.test(t) && !ESTADO.flores.includes("Lírios Brancos")) {
+          if (ESTADO.flores.length >= 3) ESTADO.flores.shift();
+          ESTADO.flores.push("Lírios Brancos");
+          feitos.push("lírios brancos");
+        }
+
+        return feitos;
+      }
+
+      function pedirAjuste(texto) {
+        const limpo = texto.trim();
+        if (!limpo) return;
+        const feitos = interpretarAjuste(limpo);
+        if (feitos.length) {
+          ESTADO.ajustes.push(feitos.join(" · "));
+          showToast("Ajustado na prévia: " + feitos.join(" · "));
+        } else {
+          ESTADO.ajustes.push("Anotado para a florista: “" + limpo + "”");
+          showToast("Anotei na sua ficha para a florista: “" + limpo + "”");
+        }
+        renderEstudio();
+        dispararBrilho();
+      }
+
+      document.getElementById("ajusteForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const inp = document.getElementById("ajusteInput");
+        pedirAjuste(inp.value);
+        inp.value = "";
+      });
+
+      document.getElementById("ajusteSug").addEventListener("click", (e) => {
+        const b = e.target.closest("[data-sug]");
+        if (!b) return;
+        pedirAjuste(b.dataset.sug);
+      });
+
+      /* ======================= PONTE SITE -> CRM ======================= */
+      function pushLeadToCrm(lead) {
+        try {
+          const key = "artflor_site_leads_v1";
+          const arr = JSON.parse(localStorage.getItem(key) || "[]");
+          arr.unshift(lead);
+          localStorage.setItem(key, JSON.stringify(arr.slice(0, 15)));
+        } catch (e) {}
+      }
+
+      document.getElementById("finalForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const nome = document.getElementById("fNome").value.trim();
+        const tel = document.getElementById("fTel").value.trim();
+        const dataLocal = document.getElementById("fDataLocal").value.trim() || "Fortaleza · a combinar";
+        const oc = ocasiaoAtual();
+        const pal = paletaAtual();
+        const preco = calcularPreco();
+        const mimosAtivos = Object.keys(MIMOS).filter((k) => ESTADO.mimos[k]);
+        const mimosTxt = mimosAtivos.length ? mimosAtivos.map((k) => MIMOS[k].nome).join(", ") : "Sem mimos extras";
+        const cartaoTxt = ESTADO.cartaoAtivo ? ESTADO.cartaoTexto || "Com todo o meu carinho" : "";
+        const ajustesTxt = ESTADO.ajustes.length ? ESTADO.ajustes.join(" | ") : "";
+
+        const itens =
+          "Estúdio Sob Medida: " +
+          oc.id +
+          " (" +
+          ESTADO.porte +
+          (ESTADO.volumeLuxo ? " · Luxo +30%" : "") +
+          ") · Paleta " +
+          pal.nome +
+          " · Flores: " +
+          ESTADO.flores.join(", ") +
+          " · Fita " +
+          FITAS[ESTADO.fita].nome +
+          " · " +
+          mimosTxt +
+          (cartaoTxt ? ' · Cartão: "' + cartaoTxt + '"' : " · Sem cartão") +
+          (ajustesTxt ? " · Ajustes: " + ajustesTxt : "") +
+          " · Data/Local: " +
+          dataLocal;
+
+        const mensagem =
+          "Olá Art Flor! Vim pelo site e aprovei a prévia do meu arranjo no Estúdio Sob Medida:\n" +
+          "• " + oc.id + " (" + ESTADO.porte + (ESTADO.volumeLuxo ? " · Luxo +30%" : "") + ")\n" +
+          "• Paleta: " + pal.nome + "\n" +
+          "• Flores: " + ESTADO.flores.join(", ") + "\n" +
+          "• Fita: " + FITAS[ESTADO.fita].nome + "\n" +
+          "• Mimos: " + mimosTxt + "\n" +
+          (cartaoTxt ? '• Cartão: "' + cartaoTxt + '"\n' : "") +
+          (ajustesTxt ? "• Ajustes pedidos: " + ajustesTxt + "\n" : "") +
+          "• Data/Local: " + dataLocal + "\n" +
+          "• Estimativa da prévia: " + (ehEvento() ? "a partir de " : "") + brl(preco);
+
+        pushLeadToCrm({
+          id: "estudio-" + Date.now(),
+          tipo: oc.tipo,
+          nome: oc.tipo === "casamento" ? nome + " (Sob Medida)" : nome,
+          telefone: tel,
+          frente: oc.frente,
+          cerimonialista: "Montado no Estúdio Art Flor",
+          dataEvento: dataLocal,
+          itens: itens,
+          valor: preco,
+          mensagem: mensagem,
+          cartao: cartaoTxt,
+          criadoEm: "Agora (Estúdio Sob Medida)",
+        });
+
+        ESTADO.enviado = true;
+        document.getElementById("finalForm").style.display = "none";
+        const box = document.getElementById("finalSuccess");
+        box.style.display = "block";
+        box.innerHTML = `
+          <div class="success-banner">
+            <strong style="color: var(--verde); font-size: 17px">Prévia aprovada e enviada para o CRM Art Flor!</strong>
+            <p style="font-size: 13.5px">
+              A composição de <strong>${esc(nome)}</strong> (${esc(oc.id)} · ${esc(pal.nome)}) já está organizada na frente
+              <strong>${esc(oc.frente)}</strong>, com fita, mimos, cartão e ajustes exatamente como você montou aqui.
+            </p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap">
+              <a href="../crm/index.html#${oc.tipo === "casamento" ? "eventos" : "whatsapp"}" class="btn btn-primary btn-sm">
+                Ver esta montagem no CRM agora →
+              </a>
+              <a href="index.html" class="btn btn-outline btn-sm">Voltar ao site</a>
+            </div>
+          </div>`;
+        showToast("Criação de " + nome + " chegou no CRM Art Flor!");
+      });
+
+      document.getElementById("recomecar").addEventListener("click", () => {
+        ESTADO.ocasiao = null;
+        ESTADO.paleta = null;
+        ESTADO.flores = ["Rosas Colombianas", "Orquídeas Phalaenopsis"];
+        ESTADO.porte = "Clássico Editorial";
+        ESTADO.fita = 0;
+        ESTADO.cartaoAtivo = false;
+        ESTADO.cartaoTexto = "Com todo o meu carinho";
+        ESTADO.mimos = { caixa: false, chocolates: false, vela: false, relicario: false };
+        ESTADO.volumeLuxo = false;
+        ESTADO.ajustes = [];
+        ESTADO.fotoForcada = null;
+        ESTADO.enviado = false;
+        document.getElementById("finalForm").style.display = "";
+        document.getElementById("finalForm").reset();
+        document.getElementById("finalSuccess").style.display = "none";
+        renderOcasioes();
+        renderPaletas();
+        renderFloresEPorte();
+        irParaPasso(1);
+        showToast("Estúdio limpo — vamos montar de novo ✿");
+      });
+
+      /* ======================= ENTRADA (?ocasiao= e ?season=) ======================= */
+      function normalizar(s) {
+        return String(s || "")
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[̀-ͯ]/g, "")
+          .replace(/[^a-z0-9]+/g, " ")
+          .trim();
+      }
+
+      function lerParametros() {
+        const p = new URLSearchParams(window.location.search);
+
+        const season = (p.get("season") || "").toLowerCase();
+        applySeason(["padrao", "namorados", "natal"].includes(season) ? season : "padrao", false);
+        if (season === "namorados") {
+          ESTADO.paleta = "paixao";
+          ESTADO.fita = 1;
+        } else if (season === "natal") {
+          ESTADO.paleta = "natal";
+          ESTADO.fita = 3;
+        }
+
+        const paletaParam = normalizar(p.get("paleta"));
+        if (paletaParam) {
+          const pal = PALETAS.find((x) => normalizar(x.id) === paletaParam || normalizar(x.nome).includes(paletaParam));
+          if (pal) ESTADO.paleta = pal.id;
+        }
+
+        /* Apelidos para o link vindo da home continuar funcionando, venha como vier */
+        const APELIDOS = [
+          { chave: /(casamento|noiva|wedding|cerimon|mini)/, id: "Casamento / Mini Wedding" },
+          { chave: /(corporat|empresa|evento corporativo|marca|recep)/, id: "Evento Corporativo" },
+          { chave: /(mesa|ceia|jantar|natal|centro)/, id: "Mesa de Jantar / Ceia" },
+          { chave: /(formatura|batizado|aniversario|cha de|celebra)/, id: "Formatura / Batizado" },
+          { chave: /(buque|presente|namorad|rosa|flor|mimo|hoje)/, id: "Buquê Presente" },
+        ];
+
+        const ocParam = normalizar(p.get("ocasiao"));
+        if (ocParam) {
+          const apelido = APELIDOS.find((a) => a.chave.test(ocParam));
+          const oc =
+            OCASIOES.find((x) => normalizar(x.id) === ocParam) ||
+            OCASIOES.find((x) => normalizar(x.id).includes(ocParam) || ocParam.includes(normalizar(x.id).split(" ")[0])) ||
+            (apelido ? OCASIOES.find((x) => x.id === apelido.id) : null);
+          if (oc) {
+            escolherOcasiao(oc.id, false);
+            renderPaletas();
+            renderFloresEPorte();
+            irParaPasso(ESTADO.paleta ? 3 : 2, { rolar: false });
+            showToast("Já comecei para você: " + oc.id);
+            return;
+          }
+        }
+
+        renderOcasioes();
+        renderPaletas();
+        renderFloresEPorte();
+        renderProgresso();
+      }
+
+      /* ======================= INICIALIZAÇÃO ======================= */
+      renderOcasioes();
+      renderPaletas();
+      renderFloresEPorte();
+      renderProgresso();
+      document.getElementById("cenaImg").src = "img/hero-artflor.jpg";
+      document.getElementById("cartaoInput").value = ESTADO.cartaoTexto;
+      lerParametros();
+      preCarregarFotos();
+    </script>
+  </body>
+</html>

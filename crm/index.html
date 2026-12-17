@@ -1,0 +1,2958 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CRM · Art Flor Floricultura (Protótipo Demonstrativo)</title>
+    <meta name="robots" content="noindex,nofollow" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --creme: #faf6f1;
+        --creme-deep: #f0e6dc;
+        --verde: #1b3b2b;
+        --verde-mid: #27533d;
+        --verde-soft: #e7f0eb;
+        --blush: #fad6dc;
+        --blush-soft: #fdf0f2;
+        --rose: #9e6870;
+        --rose-dark: #7d4a52;
+        --espresso: #2c211e;
+        --muted: #6f5d57;
+        --areia: #d8c3bc;
+        --borda: rgba(44, 33, 30, 0.08);
+        --sombra: 0 1px 3px rgba(44, 33, 30, 0.04), 0 8px 24px rgba(44, 33, 30, 0.03);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background: var(--creme);
+        color: var(--espresso);
+        font-family: "Inter", system-ui, -apple-system, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        min-height: 100vh;
+      }
+
+      h1, h2, h3, .font-display {
+        font-family: "Playfair Display", Georgia, serif;
+      }
+
+      .tnum {
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Shell */
+      .app {
+        display: flex;
+        min-height: 100vh;
+      }
+
+      aside.sidebar {
+        width: 262px;
+        flex-shrink: 0;
+        background: #ffffff;
+        border-right: 1px solid var(--borda);
+        display: flex;
+        flex-direction: column;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+      }
+
+      .brand-box {
+        padding: 20px 18px 16px;
+        border-bottom: 1px solid var(--borda);
+      }
+
+      .brand-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .brand-emblem {
+        width: 42px;
+        height: 42px;
+        border-radius: 999px;
+        background: var(--blush);
+        border: 1.5px solid rgba(158, 104, 112, 0.35);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .brand-title {
+        font-family: "Playfair Display", serif;
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--espresso);
+        line-height: 1.05;
+      }
+
+      .brand-sub {
+        font-size: 10px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--rose);
+        font-weight: 700;
+        margin-top: 2px;
+      }
+
+      .wa-pill {
+        margin-top: 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--verde-soft);
+        color: var(--verde);
+        border-radius: 12px;
+        padding: 8px 10px;
+        font-size: 11.5px;
+        font-weight: 600;
+      }
+
+      .dot-live {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: #16a34a;
+        box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
+        flex-shrink: 0;
+      }
+
+      nav.side-nav {
+        flex: 1;
+        overflow-y: auto;
+        padding: 14px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .nav-group-label {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: rgba(111, 93, 87, 0.65);
+        padding: 0 10px 4px;
+      }
+
+      .nav-btn {
+        width: 100%;
+        border: none;
+        background: transparent;
+        color: var(--espresso);
+        font-family: inherit;
+        font-size: 13.5px;
+        font-weight: 500;
+        padding: 9px 12px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        cursor: pointer;
+        transition: all 0.15s ease;
+        text-align: left;
+      }
+
+      .nav-btn:hover {
+        background: var(--creme);
+        color: var(--verde);
+      }
+
+      .nav-btn.active {
+        background: var(--verde);
+        color: #fff;
+        font-weight: 600;
+        box-shadow: 0 4px 12px rgba(27, 59, 43, 0.18);
+      }
+
+      .nav-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .nav-badge {
+        font-size: 11px;
+        font-weight: 700;
+        padding: 2px 7px;
+        border-radius: 999px;
+        background: var(--blush);
+        color: var(--rose-dark);
+      }
+
+      .nav-btn.active .nav-badge {
+        background: rgba(255, 255, 255, 0.22);
+        color: #fff;
+      }
+
+      .side-footer {
+        padding: 14px 16px;
+        border-top: 1px solid var(--borda);
+        background: rgba(250, 246, 241, 0.65);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .side-footer-meta {
+        font-size: 11px;
+        color: var(--muted);
+        line-height: 1.4;
+      }
+
+      /* Main column */
+      .main-col {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+      }
+
+      header.topbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--borda);
+        padding: 10px 28px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .search-trigger {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--creme);
+        border: 1px solid var(--borda);
+        border-radius: 12px;
+        padding: 8px 14px;
+        width: 100%;
+        max-width: 390px;
+        color: var(--muted);
+        font-size: 13px;
+        cursor: pointer;
+        transition: border-color 0.15s;
+        text-align: left;
+      }
+
+      .search-trigger:hover {
+        border-color: var(--rose);
+        color: var(--espresso);
+      }
+
+      .kbd {
+        margin-left: auto;
+        font-size: 10px;
+        font-weight: 600;
+        background: #fff;
+        border: 1px solid var(--borda);
+        border-radius: 6px;
+        padding: 2px 6px;
+        color: var(--muted);
+      }
+
+      .top-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .demo-pill {
+        font-size: 11px;
+        font-weight: 600;
+        background: var(--blush-soft);
+        color: var(--rose-dark);
+        border: 1px solid rgba(158, 104, 112, 0.25);
+        padding: 6px 12px;
+        border-radius: 999px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        border: none;
+        border-radius: 999px;
+        padding: 8px 16px;
+        font-family: inherit;
+        font-size: 12.5px;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all 0.15s ease;
+      }
+
+      .btn-primary {
+        background: var(--verde);
+        color: #fff;
+      }
+
+      .btn-primary:hover {
+        background: var(--verde-mid);
+      }
+
+      .btn-rose {
+        background: var(--rose);
+        color: #fff;
+      }
+
+      .btn-rose:hover {
+        background: var(--rose-dark);
+      }
+
+      .btn-ghost {
+        background: #fff;
+        color: var(--espresso);
+        border: 1px solid var(--borda);
+      }
+
+      .btn-ghost:hover {
+        background: var(--creme);
+        border-color: rgba(44, 33, 30, 0.18);
+      }
+
+      .btn-wa {
+        background: #16a34a;
+        color: #fff;
+      }
+
+      .btn-wa:hover {
+        background: #15803d;
+      }
+
+      .btn-sm {
+        padding: 6px 12px;
+        font-size: 12px;
+      }
+
+      /* Content area */
+      main.content {
+        padding: 26px 28px 64px;
+        max-width: 1240px;
+        width: 100%;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+      }
+
+      .page-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 14px;
+      }
+
+      .page-head h1 {
+        font-size: 30px;
+        color: var(--espresso);
+        line-height: 1.1;
+      }
+
+      .page-head p {
+        font-size: 13.5px;
+        color: var(--muted);
+        margin-top: 4px;
+      }
+
+      /* Cards & Grids */
+      .grid-4 {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .card {
+        background: #fff;
+        border: 1px solid var(--borda);
+        border-radius: 20px;
+        padding: 20px;
+        box-shadow: var(--sombra);
+      }
+
+      .card.pad-0 {
+        padding: 0;
+        overflow: hidden;
+      }
+
+      .card.tone-highlight {
+        background: linear-gradient(135deg, #ffffff 0%, var(--blush-soft) 100%);
+        border-color: rgba(158, 104, 112, 0.22);
+      }
+
+      .card.tone-green {
+        background: linear-gradient(135deg, var(--verde) 0%, #244b38 100%);
+        color: #fff;
+        border-color: transparent;
+      }
+
+      .card.tone-alert {
+        background: var(--blush-soft);
+        border-color: rgba(158, 104, 112, 0.3);
+      }
+
+      .stat-label {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .stat-val {
+        font-family: "Playfair Display", serif;
+        font-size: 28px;
+        font-weight: 700;
+        margin-top: 6px;
+        color: var(--espresso);
+        line-height: 1.1;
+      }
+
+      .stat-val.good {
+        color: var(--verde);
+      }
+
+      .stat-val.alert {
+        color: var(--rose-dark);
+      }
+
+      .stat-hint {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 5px;
+      }
+
+      .progress-track {
+        height: 8px;
+        border-radius: 999px;
+        background: var(--creme-deep);
+        overflow: hidden;
+        margin-top: 10px;
+        position: relative;
+      }
+
+      .progress-fill {
+        height: 100%;
+        border-radius: 999px;
+        background: var(--verde);
+        transition: width 0.35s ease;
+      }
+
+      .progress-fill.rose {
+        background: var(--rose);
+      }
+
+      .progress-mark {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: var(--espresso);
+      }
+
+      .alert-banner {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        background: var(--blush-soft);
+        border: 1px solid rgba(158, 104, 112, 0.35);
+        border-radius: 18px;
+        padding: 14px 20px;
+      }
+
+      .section-title {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+
+      .section-title h2 {
+        font-size: 21px;
+        color: var(--espresso);
+      }
+
+      .section-title p {
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+
+      /* Pills & Badges */
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        border-radius: 999px;
+        padding: 3px 10px;
+        font-size: 11px;
+        font-weight: 600;
+      }
+
+      .badge-verde { background: var(--verde-soft); color: var(--verde); }
+      .badge-blush { background: var(--blush); color: var(--rose-dark); }
+      .badge-creme { background: var(--creme-deep); color: var(--espresso); }
+      .badge-ouro { background: #fef3c7; color: #92400e; }
+      .badge-alerta { background: #fee2e2; color: #991b1b; }
+
+      /* Lists & Tables */
+      .list {
+        list-style: none;
+      }
+
+      .list li {
+        padding: 13px 18px;
+        border-top: 1px solid var(--borda);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .list li:first-child {
+        border-top: none;
+      }
+
+      .list li:hover {
+        background: rgba(250, 246, 241, 0.55);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13.5px;
+      }
+
+      th {
+        text-align: left;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--borda);
+        background: rgba(250, 246, 241, 0.55);
+      }
+
+      td {
+        padding: 12px 16px;
+        border-top: 1px solid var(--borda);
+      }
+
+      tr.clickable {
+        cursor: pointer;
+        transition: background 0.12s;
+      }
+
+      tr.clickable:hover {
+        background: var(--creme);
+      }
+
+      /* Bar chart */
+      .chart-bars {
+        display: flex;
+        align-items: flex-end;
+        gap: 12px;
+        height: 165px;
+        padding-top: 22px;
+        border-bottom: 1px solid var(--borda);
+      }
+
+      .chart-col {
+        flex: 1;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+      }
+
+      .bar-pair {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        gap: 5px;
+      }
+
+      .bar-prev {
+        width: 18px;
+        border-radius: 6px 6px 0 0;
+        background: var(--creme-deep);
+      }
+
+      .bar-curr {
+        width: 18px;
+        border-radius: 6px 6px 0 0;
+        background: var(--verde);
+      }
+
+      .bar-val {
+        font-size: 10px;
+        font-weight: 600;
+        color: var(--verde);
+        margin-bottom: 4px;
+      }
+
+      .chart-labels {
+        display: flex;
+        gap: 12px;
+        margin-top: 8px;
+      }
+
+      .chart-labels span {
+        flex: 1;
+        text-align: center;
+        font-size: 11.5px;
+        color: var(--muted);
+        font-weight: 500;
+      }
+
+      /* WhatsApp 3-column inbox */
+      .wa-shell {
+        display: grid;
+        grid-template-columns: 280px 1fr 270px;
+        gap: 14px;
+        min-height: 540px;
+      }
+
+      .wa-list {
+        background: #fff;
+        border: 1px solid var(--borda);
+        border-radius: 20px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .wa-filters {
+        padding: 10px;
+        border-bottom: 1px solid var(--borda);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+
+      .chip-btn {
+        border: 1px solid var(--borda);
+        background: #fff;
+        color: var(--muted);
+        font-size: 11.5px;
+        font-weight: 600;
+        padding: 5px 10px;
+        border-radius: 999px;
+        cursor: pointer;
+      }
+
+      .chip-btn.active {
+        background: var(--verde);
+        color: #fff;
+        border-color: var(--verde);
+      }
+
+      .wa-thread-item {
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--borda);
+        cursor: pointer;
+        transition: background 0.12s;
+      }
+
+      .wa-thread-item:hover {
+        background: var(--creme);
+      }
+
+      .wa-thread-item.active {
+        background: var(--verde-soft);
+      }
+
+      .wa-chat {
+        background: #fff;
+        border: 1px solid var(--borda);
+        border-radius: 20px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .wa-chat-head {
+        padding: 14px 18px;
+        border-bottom: 1px solid var(--borda);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .wa-messages {
+        flex: 1;
+        padding: 18px;
+        background: #f4efe8;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        overflow-y: auto;
+        max-height: 390px;
+      }
+
+      .bubble {
+        max-width: 78%;
+        padding: 10px 14px;
+        border-radius: 16px;
+        font-size: 13.5px;
+        line-height: 1.45;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+      }
+
+      .bubble.in {
+        align-self: flex-start;
+        background: #fff;
+        border-bottom-left-radius: 4px;
+      }
+
+      .bubble.out {
+        align-self: flex-end;
+        background: var(--verde-soft);
+        color: var(--espresso);
+        border-bottom-right-radius: 4px;
+      }
+
+      .bubble.ia {
+        align-self: flex-end;
+        background: var(--blush-soft);
+        border: 1px solid rgba(158, 104, 112, 0.25);
+        border-bottom-right-radius: 4px;
+      }
+
+      .bubble-meta {
+        font-size: 10.5px;
+        color: var(--muted);
+        margin-top: 4px;
+        text-align: right;
+      }
+
+      .wa-compose {
+        padding: 12px;
+        border-top: 1px solid var(--borda);
+        display: flex;
+        gap: 8px;
+      }
+
+      .input {
+        width: 100%;
+        border: 1px solid rgba(44, 33, 30, 0.16);
+        border-radius: 12px;
+        padding: 9px 12px;
+        font-family: inherit;
+        font-size: 13.5px;
+        background: #fff;
+        color: var(--espresso);
+        outline: none;
+      }
+
+      .input:focus {
+        border-color: var(--verde);
+      }
+
+      /* Kanban pipeline */
+      .kanban {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .kanban-col {
+        background: rgba(255, 255, 255, 0.65);
+        border: 1px solid var(--borda);
+        border-radius: 18px;
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .kanban-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 4px 4px 8px;
+        border-bottom: 1px solid var(--borda);
+      }
+
+      .deal-card {
+        background: #fff;
+        border: 1px solid var(--borda);
+        border-radius: 14px;
+        padding: 13px;
+        box-shadow: 0 2px 6px rgba(44, 33, 30, 0.03);
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      /* Drawer / Modal */
+      .overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(44, 33, 30, 0.4);
+        backdrop-filter: blur(2px);
+        z-index: 60;
+        display: none;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 10vh 16px;
+      }
+
+      .overlay.open {
+        display: flex;
+      }
+
+      .modal-box {
+        background: #fff;
+        width: 100%;
+        max-width: 560px;
+        border-radius: 22px;
+        overflow: hidden;
+        box-shadow: 0 24px 60px rgba(44, 33, 30, 0.25);
+        border: 1px solid var(--borda);
+      }
+
+      .drawer-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(44, 33, 30, 0.35);
+        z-index: 65;
+        display: none;
+        justify-content: flex-end;
+      }
+
+      .drawer-overlay.open {
+        display: flex;
+      }
+
+      .drawer {
+        width: 100%;
+        max-width: 440px;
+        background: var(--creme);
+        height: 100vh;
+        overflow-y: auto;
+        padding: 24px;
+        box-shadow: -12px 0 40px rgba(44, 33, 30, 0.18);
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      /* Toast */
+      .toast {
+        position: fixed;
+        right: 22px;
+        bottom: 22px;
+        background: var(--verde);
+        color: #fff;
+        padding: 12px 18px;
+        border-radius: 14px;
+        font-size: 13px;
+        font-weight: 500;
+        box-shadow: 0 12px 30px rgba(27, 59, 43, 0.28);
+        opacity: 0;
+        transform: translateY(10px);
+        pointer-events: none;
+        transition: all 0.25s ease;
+        z-index: 80;
+      }
+
+      .toast.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .credito-dev {
+        position: fixed;
+        right: 20px;
+        bottom: 12px;
+        font-size: 11px;
+        color: var(--muted);
+        background: rgba(255, 255, 255, 0.92);
+        border: 1px solid var(--borda);
+        padding: 4px 12px;
+        border-radius: 999px;
+        z-index: 45;
+        pointer-events: none;
+        box-shadow: 0 2px 10px rgba(44, 33, 30, 0.06);
+      }
+
+      /* Sino de avisos */
+      .bell-wrap {
+        position: relative;
+        display: flex;
+        align-items: center;
+      }
+
+      .bell-btn {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 999px;
+        border: 1px solid var(--borda);
+        background: #fff;
+        color: var(--espresso);
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+
+      .bell-btn:hover {
+        background: var(--creme);
+        border-color: var(--rose);
+      }
+
+      .bell-dot {
+        position: absolute;
+        top: 4px;
+        right: 5px;
+        min-width: 15px;
+        height: 15px;
+        padding: 0 3px;
+        border-radius: 999px;
+        background: var(--rose-dark);
+        color: #fff;
+        font-size: 9.5px;
+        font-weight: 700;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        line-height: 1;
+      }
+
+      .bell-panel {
+        position: absolute;
+        top: calc(100% + 10px);
+        right: 0;
+        width: min(340px, 88vw);
+        background: #fff;
+        border: 1px solid var(--borda);
+        border-radius: 18px;
+        box-shadow: 0 20px 50px rgba(44, 33, 30, 0.18);
+        z-index: 55;
+        overflow: hidden;
+        display: none;
+      }
+
+      .bell-panel.open {
+        display: block;
+      }
+
+      .bell-panel-head {
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--borda);
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--espresso);
+      }
+
+      .bell-item {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        padding: 11px 16px;
+        border-top: 1px solid var(--borda);
+        cursor: pointer;
+        font-size: 12.5px;
+        text-align: left;
+        width: 100%;
+        background: none;
+        font-family: inherit;
+        color: var(--espresso);
+        line-height: 1.4;
+      }
+
+      .bell-item:first-of-type {
+        border-top: none;
+      }
+
+      .bell-item:hover {
+        background: var(--creme);
+      }
+
+      .bell-item i {
+        width: 7px;
+        height: 7px;
+        border-radius: 999px;
+        background: var(--rose);
+        margin-top: 5px;
+        flex-shrink: 0;
+      }
+
+      .bell-empty {
+        padding: 18px 16px;
+        font-size: 12.5px;
+        color: var(--muted);
+        text-align: center;
+      }
+
+      /* Comemoração ao confirmar venda / fechar evento */
+      @keyframes pulseSucesso {
+        0% { box-shadow: 0 0 0 0 rgba(27, 59, 43, 0.35); }
+        70% { box-shadow: 0 0 0 16px rgba(27, 59, 43, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(27, 59, 43, 0); }
+      }
+
+      .celebrando {
+        animation: pulseSucesso 1s ease-out;
+      }
+
+      @keyframes confetiCai {
+        to {
+          transform: translateY(100vh) rotate(540deg);
+          opacity: 0;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .celebrando { animation: none; }
+      }
+
+      @media (max-width: 860px) {
+        .credito-dev { display: none; }
+      }
+
+      /* IA ATENDENTE SIMULADOR */
+      .ia-hero-strip {
+        background: linear-gradient(135deg, #1b3b2b 0%, #244d39 100%);
+        color: #fff;
+        border-radius: 20px;
+        padding: 20px 24px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        box-shadow: 0 10px 28px rgba(27, 59, 43, 0.14);
+      }
+
+      .ia-kpi-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+        align-items: center;
+      }
+
+      .ia-kpi {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .ia-kpi strong {
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 22px;
+        color: var(--blush);
+        line-height: 1.1;
+      }
+
+      .ia-kpi span {
+        font-size: 11.5px;
+        color: rgba(255, 255, 255, 0.78);
+      }
+
+      .ia-layout {
+        display: grid;
+        grid-template-columns: 1.25fr 0.75fr;
+        gap: 18px;
+        align-items: start;
+      }
+
+      .ia-scenarios {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .ia-scen-btn {
+        text-align: left;
+        background: #fff;
+        border: 1px solid var(--borda);
+        border-radius: 16px;
+        padding: 13px 15px;
+        cursor: pointer;
+        font-family: inherit;
+        transition: all 0.15s ease;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .ia-scen-btn:hover {
+        border-color: var(--verde);
+        transform: translateY(-1px);
+        box-shadow: 0 6px 18px rgba(27, 59, 43, 0.08);
+      }
+
+      .ia-scen-btn.active {
+        background: var(--verde-soft);
+        border-color: var(--verde);
+      }
+
+      .ia-scen-btn strong {
+        font-size: 13.5px;
+        color: var(--verde);
+      }
+
+      .ia-scen-btn span {
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.35;
+      }
+
+      .ia-ficha-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 9px 0;
+        border-bottom: 1px solid var(--borda);
+        font-size: 13px;
+      }
+
+      .ia-ficha-row:last-child { border-bottom: none; }
+
+      .ia-ficha-row span { color: var(--muted); }
+      .ia-ficha-row strong { text-align: right; color: var(--espresso); }
+
+      @media (max-width: 980px) {
+        .ia-layout, .ia-scenarios { grid-template-columns: 1fr; }
+      }
+
+      /* Mobile nav */
+      .mobile-tabs {
+        display: none;
+        overflow-x: auto;
+        gap: 6px;
+        padding: 10px 16px;
+        background: #fff;
+        border-bottom: 1px solid var(--borda);
+      }
+
+      @media (max-width: 1060px) {
+        aside.sidebar { display: none; }
+        .mobile-tabs { display: flex; }
+        .grid-4, .kanban { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .wa-shell { grid-template-columns: 1fr; }
+      }
+
+      @media (max-width: 640px) {
+        .grid-4, .grid-3, .grid-2, .kanban { grid-template-columns: 1fr; }
+        main.content { padding: 18px 16px 56px; }
+        header.topbar { padding: 10px 16px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <!-- MENU LATERAL -->
+      <aside class="sidebar">
+        <div class="brand-box">
+          <div class="brand-row">
+            <div class="brand-emblem" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#9E6870" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 21v-8" />
+                <path d="M12 13c-3 0-5.5-2.2-5.5-5.2 0-1.9 1.2-3.5 3-4.1C10.3 2.5 11.1 2 12 2s1.7.5 2.5 1.7c1.8.6 3 2.2 3 4.1 0 3-2.5 5.2-5.5 5.2Z" />
+                <path d="M12 17c-2.2 0-4-1.2-4.6-2.7" />
+                <path d="M12 16c2.2 0 4-1.2 4.6-2.7" />
+              </svg>
+            </div>
+            <div>
+              <p class="brand-title">Art Flor</p>
+              <p class="brand-sub">CRM · Since 1991</p>
+            </div>
+          </div>
+          <div class="wa-pill">
+            <span class="dot-live"></span>
+            <span>WhatsApp (85) 99252-7611</span>
+          </div>
+        </div>
+
+        <nav class="side-nav" id="sideNav">
+          <div>
+            <p class="nav-group-label">Painel</p>
+            <button class="nav-btn active" data-tab="visao">
+              <span class="nav-left"><span>Visão geral</span></span>
+            </button>
+            <button class="nav-btn" data-tab="fechamento">
+              <span class="nav-left"><span>Fechamento do dia</span></span>
+              <span class="nav-badge tnum" id="badgeFechamento">3</span>
+            </button>
+          </div>
+
+          <div>
+            <p class="nav-group-label">Comercial (1 número)</p>
+            <button class="nav-btn" data-tab="ia">
+              <span class="nav-left"><span>✨ IA Atendente</span></span>
+              <span class="nav-badge" id="badgeIa" style="background: #2f9e5b; color: #fff">24h</span>
+            </button>
+            <button class="nav-btn" data-tab="whatsapp">
+              <span class="nav-left"><span>WhatsApp organizado</span></span>
+              <span class="nav-badge tnum" id="badgeWa">2</span>
+            </button>
+            <button class="nav-btn" data-tab="eventos">
+              <span class="nav-left"><span>Casamentos &amp; Eventos</span></span>
+              <span class="nav-badge tnum" id="badgeEventos">5</span>
+            </button>
+          </div>
+
+          <div>
+            <p class="nav-group-label">Relacionamento</p>
+            <button class="nav-btn" data-tab="regua">
+              <span class="nav-left"><span>Régua &amp; Datas</span></span>
+              <span class="nav-badge tnum" id="badgeRegua">4</span>
+            </button>
+            <button class="nav-btn" data-tab="clientes">
+              <span class="nav-left"><span>Clientes 360º</span></span>
+            </button>
+          </div>
+        </nav>
+
+        <div class="side-footer">
+          <a href="../site/index.html" class="btn btn-primary" style="width: 100%">Abrir Site Comercial →</a>
+          <a href="../index.html" class="btn btn-ghost btn-sm" style="width: 100%; margin-top: 6px">← Capa da apresentação</a>
+          <p class="side-footer-meta">Rua Beni de Carvalho, 762 · Aldeota<br />Fortaleza - CE · Protótipo ilustrativo</p>
+        </div>
+      </aside>
+
+      <!-- COLUNA PRINCIPAL -->
+      <div class="main-col">
+        <header class="topbar">
+          <button class="search-trigger" id="openSearch">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+            <span>Buscar cliente, noiva, empresa ou telefone…</span>
+            <span class="kbd">Ctrl K</span>
+          </button>
+
+          <div class="top-actions">
+            <span class="demo-pill">Protótipo · dados ilustrativos</span>
+            <div class="bell-wrap">
+              <button class="bell-btn" id="btnNotif" type="button" title="Avisos de hoje">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 8a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6" />
+                  <path d="M10 20a2 2 0 0 0 4 0" />
+                </svg>
+                <span class="bell-dot" id="bellDot">0</span>
+              </button>
+              <div class="bell-panel" id="bellPanel">
+                <div class="bell-panel-head">Avisos de hoje</div>
+                <div id="bellList"></div>
+              </div>
+            </div>
+            <button class="btn btn-rose btn-sm" id="btnSimular">+ Simular pedido no WhatsApp</button>
+            <a href="../site/index.html" class="btn btn-ghost btn-sm">Ver Site Comercial →</a>
+          </div>
+        </header>
+
+        <div class="mobile-tabs" id="mobileTabs">
+          <button class="chip-btn active" data-tab="visao">Visão geral</button>
+          <button class="chip-btn" data-tab="ia">✨ IA Atendente</button>
+          <button class="chip-btn" data-tab="fechamento">Fechamento</button>
+          <button class="chip-btn" data-tab="whatsapp">WhatsApp</button>
+          <button class="chip-btn" data-tab="eventos">Casamentos</button>
+          <button class="chip-btn" data-tab="regua">Régua</button>
+          <button class="chip-btn" data-tab="clientes">Clientes</button>
+        </div>
+
+        <main class="content" id="mainContent"></main>
+      </div>
+    </div>
+
+    <!-- MODAL BUSCA CTRL+K -->
+    <div class="overlay" id="searchModal">
+      <div class="modal-box" onclick="event.stopPropagation()">
+        <div style="padding: 14px 16px; border-bottom: 1px solid var(--borda); display: flex; align-items: center; gap: 10px">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1B3B2B" stroke-width="2">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+          <input id="searchInput" class="input" style="border: none; padding: 4px" placeholder="Digite o nome, telefone, cerimonialista ou produto..." />
+          <button class="btn btn-ghost btn-sm" id="closeSearch">ESC</button>
+        </div>
+        <ul class="list" id="searchResults" style="max-height: 360px; overflow-y: auto"></ul>
+      </div>
+    </div>
+
+    <!-- FICHA 360 LATERAL -->
+    <div class="drawer-overlay" id="drawerOverlay">
+      <div class="drawer" id="drawerContent" onclick="event.stopPropagation()"></div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast"></div>
+    <div class="credito-dev">Desenvolvido por Hermano Portugal</div>
+
+    <script>
+      /* =====================================================================
+         BASE ILUSTRATIVA REALISTA DA ART FLOR FLORICULTURA (FORTALEZA - CE)
+         Projetada para demonstrar como organizar 1 único WhatsApp em 3 frentes:
+         Buquês/Presentes + Casamentos/Eventos + Empresas/Casa Florida.
+         ===================================================================== */
+      const STATE = {
+        tab: "visao",
+        iaModo: "24h",
+        iaAtendimentosHoje: 18,
+        iaVendasForaHorario: 4,
+        iaCenarioAtivo: "noite",
+        iaAlertasFiscal: [],
+        iaChat: [
+          {
+            dir: "in",
+            hora: "21:32",
+            txt: "Boa noite! Sei que já passou do horário, mas esqueci o aniversário de casamento amanhã cedo. Vocês ainda conseguem entregar um buquê bonito na Aldeota às 9h?",
+          },
+          {
+            dir: "ia",
+            hora: "21:32",
+            txt: "Boa noite! Que bom que você nos chamou — ainda dá tempo sim de fazer essa surpresa especial amanhã às 9h na Aldeota. Tenho duas opções lindas com flores frescas da manhã:\n• Buquê Jardim Blush (24 rosas nobres + orquídeas) — R$ 340\n• Clássico Paixão (18 rosas colombianas vermelhas) — R$ 310\nOs dois já incluem cartão manuscrito. Qual combina mais com ela?",
+          },
+        ],
+        iaFicha: {
+          frente: "Buquês & Presentes (fora do horário)",
+          cliente: "Cliente WhatsApp · 21h32",
+          item: "Aguardando escolha (Jardim Blush ou Paixão)",
+          entrega: "Amanhã · 9h · Aldeota",
+          cartao: "A coletar",
+          pagamento: "Aguardando escolha para gerar Pix",
+          acaoCrm: "Atendimento conduzido pela IA · 0 intervenção humana",
+          status: "Atendendo normalmente",
+        },
+        waFilter: "todas",
+        waSelectedId: "w1",
+        clientFilter: "todos",
+        clientQuery: "",
+        metaMes: 65000,
+        faturamentoBase: {
+          buques: 18420,
+          eventos: 24800,
+          empresas: 9650,
+        },
+        hoje: {
+          buques: 1480,
+          eventos: 3500,
+          empresas: 980,
+          vendas: 9,
+        },
+        semanaAtual: [3200, 4150, 3890, 5120, 6450, 5960, 0],
+        semanaAnterior: [2850, 3600, 3420, 4200, 5800, 4950, 1200],
+        pendentesFechamento: [
+          {
+            id: "f1",
+            clienteId: "c1",
+            nome: "Rafael Vasconcelos",
+            telefone: "(85) 99812-4410",
+            hora: "14:22",
+            frente: "Buquês & Presentes",
+            sinal: "Comprovante Pix recebido · entrega Aldeota",
+            itens: "Buquê 24 Rosas Blush + cartão manuscrito",
+            valor: 340,
+            entrega: "Hoje · 16h30",
+          },
+          {
+            id: "f2",
+            clienteId: "c3",
+            nome: "Marina & Lucas (Noiva)",
+            telefone: "(85) 98744-1902",
+            hora: "11:48",
+            frente: "Casamentos & Eventos",
+            sinal: "Comprovante de 2ª parcela do casamento (22/02)",
+            itens: "Parcela 2/3 · Decoração Cerimônia + Mesa de Doces",
+            valor: 4500,
+            entrega: "Evento 22/02/2027",
+          },
+          {
+            id: "f3",
+            clienteId: "c5",
+            nome: "Clínica Dermale (Dra. Patrícia)",
+            telefone: "(85) 99103-8821",
+            hora: "10:15",
+            frente: "Empresas & Casa Florida",
+            sinal: "Link/Pix confirmado · assinatura quinzenal",
+            itens: "Assinatura Casa Florida · 2 arranjos recepção",
+            valor: 680,
+            entrega: "Toda segunda · 9h",
+          },
+        ],
+        registradasHoje: [
+          { nome: "Beatriz Nogueira", frente: "Buquês & Presentes", itens: "Buquê Mix Primavera + caixa presenteável", valor: 245, hora: "09:40" },
+          { nome: "Shopping RioMar · Marketing", frente: "Empresas & Casa Florida", itens: "80 gérberas personalizadas em manga verde", valor: 980, hora: "10:05" },
+          { nome: "Henrique Albuquerque", frente: "Buquês & Presentes", itens: "Orquídea Phalaenopsis Branca no cachepô", valor: 290, hora: "13:12" },
+        ],
+        conversas: [
+          {
+            id: "w1",
+            clienteId: "c1",
+            nome: "Rafael Vasconcelos",
+            telefone: "(85) 99812-4410",
+            frente: "Buquês hoje",
+            aguardando: true,
+            ultimaHora: "14:22",
+            preview: "Pronto! Mandei o comprovante. Pode escrever no cartão...",
+            mensagens: [
+              { dir: "in", hora: "14:08", txt: "Olá! Vim pelo site da Art Flor. Quero um buquê lindo de rosas em tons rosados para entregar hoje na Aldeota." },
+              { dir: "out", hora: "14:11", txt: "Oi Rafael! Temos o Buquê Jardim Blush (24 rosas + folhagem) por R$ 340,00 com entrega hoje à tarde. Quer incluir cartão?" },
+              { dir: "in", hora: "14:18", txt: "Perfeito! Quero sim. Me passa o Pix." },
+              { dir: "out", hora: "14:19", txt: "Chave Pix CNPJ Art Flor enviada. Assim que fizer, me manda o comprovante e a frase do cartão!" },
+              { dir: "in", hora: "14:22", txt: "Pronto! Mandei o comprovante. Pode escrever no cartão: 'Feliz aniversário de casamento, meu amor!'" },
+            ],
+          },
+          {
+            id: "w2",
+            clienteId: "c2",
+            nome: "Camila Pontes (Noiva)",
+            telefone: "(85) 99605-3319",
+            frente: "Casamentos",
+            aguardando: true,
+            ultimaHora: "13:50",
+            preview: "A Ivana Castro me indicou vocês! Meu casamento é 18/04...",
+            mensagens: [
+              { dir: "in", hora: "13:48", txt: "Boa tarde! A cerimonialista Ivana Castro me indicou vocês. Meu casamento será dia 18/04 no Espaço Lagoa, para 180 convidados." },
+              { dir: "in", hora: "13:50", txt: "Queria orçamento para arco floral da cerimônia, mesa de doces clássica branca/verde e buquê com relicário." },
+            ],
+          },
+          {
+            id: "w3",
+            clienteId: "c4",
+            nome: "Fernanda · RH Grupo M.Dias",
+            telefone: "(85) 98821-7704",
+            frente: "Empresas",
+            aguardando: false,
+            ultimaHora: "11:10",
+            preview: "Ótimo, vamos fechar as 120 flores personalizadas então!",
+            mensagens: [
+              { dir: "in", hora: "10:42", txt: "Oi! Vimos no Instagram a ação de vocês no RioMar com as gérberas personalizadas. Fazem 120 unidades para nossa convenção?" },
+              { dir: "out", hora: "10:55", txt: "Oi Fernanda! Fazemos sim, com a manga verde botânica e a tag da sua marca. Para 120 unidades sai R$ 1.860,00 entregue." },
+              { dir: "in", hora: "11:10", txt: "Ótimo, vamos fechar as 120 flores personalizadas então! Pode mandar os dados para empenho." },
+            ],
+          },
+          {
+            id: "w4",
+            clienteId: "c6",
+            nome: "Juliana Arruda (Festival de Dança)",
+            telefone: "(85) 99410-5590",
+            frente: "Buquês hoje",
+            aguardando: false,
+            ultimaHora: "Ontem 19:40",
+            preview: "Que maravilha que vocês responderam à noite! Quero 2 kits.",
+            mensagens: [
+              { dir: "in", hora: "Ontem 19:32", txt: "Oi! Ainda dá tempo de encomendar o kit do Festival de Dança com mini buquê e tag de bailarina?" },
+              { dir: "ia", hora: "Ontem 19:34", txt: "Boa noite, Juliana! Dá sim. O kit com mini buquê + caixa visor sai R$ 115,00. Quantos você precisa e para qual dia da apresentação?" },
+              { dir: "in", hora: "Ontem 19:40", txt: "Que maravilha que vocês responderam à noite! Quero 2 kits para sexta-feira." },
+            ],
+          },
+        ],
+        eventos: [
+          {
+            id: "e1",
+            titulo: "Casamento Camila & Eduardo",
+            cerimonialista: "Ivana Castro",
+            data: "18/04/2027",
+            valor: 18500,
+            recebido: 0,
+            etapa: "novo",
+            diasParado: 0,
+            clienteId: "c2",
+          },
+          {
+            id: "e2",
+            titulo: "Casamento Sofia & Matheus",
+            cerimonialista: "Viih Costa Eventos",
+            data: "09/05/2027",
+            valor: 24000,
+            recebido: 0,
+            etapa: "orcamento",
+            diasParado: 4,
+            clienteId: "c7",
+          },
+          {
+            id: "e3",
+            titulo: "Formatura Medicina Unichristus",
+            cerimonialista: "Direto · Comissão",
+            data: "30/01/2027",
+            valor: 9800,
+            recebido: 0,
+            etapa: "negociacao",
+            diasParado: 2,
+            clienteId: "c8",
+          },
+          {
+            id: "e4",
+            titulo: "Casamento Marina & Lucas",
+            cerimonialista: "Ivana Castro",
+            data: "22/02/2027",
+            valor: 15000,
+            recebido: 6000,
+            etapa: "fechado",
+            diasParado: 0,
+            clienteId: "c3",
+          },
+          {
+            id: "e5",
+            titulo: "Despedida de Solteira · Larissa",
+            cerimonialista: "Direto",
+            data: "10/01/2027",
+            valor: 4200,
+            recebido: 2100,
+            etapa: "fechado",
+            diasParado: 0,
+            clienteId: "c9",
+          },
+        ],
+        regua: [
+          {
+            id: "r1",
+            clienteId: "c1",
+            nome: "Henrique Albuquerque",
+            tipo: "Pós-venda D+1",
+            motivo: "Comprou Orquídea ontem (R$ 290)",
+            mensagem: "Oi Henrique! A orquídea chegou certinho? Esperamos que ela tenha amado 🤍",
+            enviado: false,
+          },
+          {
+            id: "r2",
+            clienteId: "c7",
+            nome: "Sofia & Matheus (Noiva)",
+            tipo: "Orçamento parado · D+4",
+            motivo: "Orçamento de R$ 24.000 enviado há 4 dias",
+            mensagem: "Oi Sofia! Conseguiu ver a proposta da decoração do dia 09/05? Se quiser, ajustamos flores e paleta juntas 🌿",
+            enviado: false,
+          },
+          {
+            id: "r3",
+            clienteId: "c10",
+            nome: "Gustavo Peixoto",
+            tipo: "Data especial em 5 dias",
+            motivo: "Aniversário da esposa (20/12) — comprou buquê ano passado",
+            mensagem: "Oi Gustavo! Semana que vem é o aniversário da Renata — quer deixar o buquê dela já reservado com a gente?",
+            enviado: false,
+          },
+          {
+            id: "r4",
+            clienteId: "c5",
+            nome: "Clínica Dermale",
+            tipo: "Recompra Casa Florida",
+            motivo: "Renovação quinzenal de arranjos corporativos",
+            mensagem: "Oi Dra. Patrícia! Segunda renovamos os arranjos da recepção — mantemos a paleta branca e verde botânico?",
+            enviado: false,
+          },
+        ],
+        clientes: [
+          {
+            id: "c1",
+            nome: "Rafael Vasconcelos",
+            telefone: "(85) 99812-4410",
+            segmento: "Recorrente",
+            frente: "Buquês & Presentes",
+            ltv: 1280,
+            compras: 4,
+            ultima: "Hoje",
+            datas: "Aniversário de casamento: 15/12 · Esposa: 08/05",
+            tags: ["Aldeota", "Rosas Blush", "Sempre pede cartão"],
+            historico: [
+              "15/12 · Buquê 24 Rosas Blush · R$ 340 (em fechamento)",
+              "12/06 · Buquê Dia dos Namorados · R$ 390",
+              "08/05 · Arranjo no vaso de vidro · R$ 320",
+              "14/02 · Caixa presente + flores · R$ 230",
+            ],
+          },
+          {
+            id: "c2",
+            nome: "Camila Pontes",
+            telefone: "(85) 99605-3319",
+            segmento: "Noiva / Evento",
+            frente: "Casamentos & Eventos",
+            ltv: 0,
+            compras: 0,
+            ultima: "Lead hoje",
+            datas: "Casamento: 18/04/2027 · Cerimonialista: Ivana Castro",
+            tags: ["Indicação Ivana Castro", "Espaço Lagoa", "Buquê c/ relicário"],
+            historico: ["15/12 · Pediu orçamento de casamento (180 convidados) · R$ 18.500 est."],
+          },
+          {
+            id: "c3",
+            nome: "Marina & Lucas",
+            telefone: "(85) 98744-1902",
+            segmento: "VIP",
+            frente: "Casamentos & Eventos",
+            ltv: 15000,
+            compras: 2,
+            ultima: "Hoje",
+            datas: "Casamento: 22/02/2027 · Cerimonialista: Ivana Castro",
+            tags: ["Evento fechado", "Clássico branco e verde"],
+            historico: [
+              "15/12 · 2ª parcela do evento (aguardando registro) · R$ 4.500",
+              "10/10 · Sinal do casamento fechado · R$ 6.000",
+            ],
+          },
+          {
+            id: "c4",
+            nome: "Grupo M.Dias (Fernanda RH)",
+            telefone: "(85) 98821-7704",
+            segmento: "Corporativo",
+            frente: "Empresas & Casa Florida",
+            ltv: 5420,
+            compras: 3,
+            ultima: "Hoje",
+            datas: "Convenção anual: Dezembro · Dia da Mulher: Março",
+            tags: ["B2B", "Gérberas personalizadas", "Nota fiscal"],
+            historico: [
+              "15/12 · 120 flores personalizadas · R$ 1.860",
+              "08/03 · 150 rosas personalizadas Dia da Mulher · R$ 2.100",
+              "18/12 · 100 mimos fim de ano · R$ 1.460",
+            ],
+          },
+          {
+            id: "c5",
+            nome: "Clínica Dermale (Dra. Patrícia)",
+            telefone: "(85) 99103-8821",
+            segmento: "VIP",
+            frente: "Empresas & Casa Florida",
+            ltv: 8160,
+            compras: 12,
+            ultima: "Hoje",
+            datas: "Assinatura Casa Florida · quinzenal (segundas)",
+            tags: ["Casa Florida", "Assinatura", "Meireles"],
+            historico: [
+              "15/12 · Renovação quinzenal recepção · R$ 680",
+              "01/12 · Renovação quinzenal recepção · R$ 680",
+              "17/11 · Renovação quinzenal recepção · R$ 680",
+            ],
+          },
+          {
+            id: "c6",
+            nome: "Juliana Arruda",
+            telefone: "(85) 99410-5590",
+            segmento: "Recorrente",
+            frente: "Buquês & Presentes",
+            ltv: 690,
+            compras: 3,
+            ultima: "Ontem",
+            datas: "Festival de Dança · Dezembro",
+            tags: ["Festival de Dança", "Atendida pela IA à noite"],
+            historico: ["14/12 · 2 kits Festival de Dança · R$ 230", "11/05 · Buquê Dia das Mães · R$ 280"],
+          },
+          {
+            id: "c7",
+            nome: "Sofia & Matheus",
+            telefone: "(85) 99732-1180",
+            segmento: "Noiva / Evento",
+            frente: "Casamentos & Eventos",
+            ltv: 0,
+            compras: 0,
+            ultima: "Há 4 dias",
+            datas: "Casamento: 09/05/2027 · Cerimonialista: Viih Costa",
+            tags: ["Orçamento R$ 24k", "Acompanhamento prioritário"],
+            historico: ["11/12 · Proposta de decoração completa enviada · R$ 24.000"],
+          },
+          {
+            id: "c10",
+            nome: "Gustavo Peixoto",
+            telefone: "(85) 98611-0092",
+            segmento: "Em risco",
+            frente: "Buquês & Presentes",
+            ltv: 980,
+            compras: 3,
+            ultima: "Há 6 meses",
+            datas: "Aniversário da esposa Renata: 20/12",
+            tags: ["Data especial próxima", "Dia dos Namorados"],
+            historico: ["12/06 · Buquê 18 rosas vermelhas · R$ 350", "20/12 · Buquê aniversário Renata · R$ 320"],
+          },
+        ],
+      };
+
+      const brl = (v) =>
+        "R$ " +
+        Math.round(v)
+          .toLocaleString("pt-BR");
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(window.__toastT);
+        window.__toastT = setTimeout(() => el.classList.remove("show"), 3200);
+      }
+
+      function updateBadges() {
+        document.getElementById("badgeFechamento").textContent = STATE.pendentesFechamento.length;
+        document.getElementById("badgeWa").textContent = STATE.conversas.filter((c) => c.aguardando).length;
+        document.getElementById("badgeEventos").textContent = STATE.eventos.length;
+        document.getElementById("badgeRegua").textContent = STATE.regua.filter((r) => !r.enviado).length;
+        const bIa = document.getElementById("badgeIa");
+        if (bIa) {
+          bIa.textContent = STATE.iaModo === "24h" ? "24h" : STATE.iaModo === "noite" ? "Noite" : "Pausa";
+          bIa.style.background = STATE.iaModo === "pausa" ? "#9e6870" : "#2f9e5b";
+        }
+      }
+
+      /* ======================= SINO DE AVISOS ======================= */
+      function alertasHoje() {
+        const out = [];
+        if (STATE.pendentesFechamento.length) {
+          out.push({
+            tab: "fechamento",
+            texto: `${STATE.pendentesFechamento.length} venda(s) no WhatsApp ainda sem registro no Fechamento do dia (${brl(STATE.pendentesFechamento.reduce((s, p) => s + p.valor, 0))}).`,
+          });
+        }
+        const aguardando = STATE.conversas.filter((c) => c.aguardando).length;
+        if (aguardando) {
+          out.push({ tab: "whatsapp", texto: `${aguardando} cliente(s) esperando resposta no WhatsApp único da Art Flor.` });
+        }
+        STATE.eventos
+          .filter((e) => e.etapa !== "fechado" && e.diasParado >= 3)
+          .forEach((e) => {
+            out.push({ tab: "eventos", texto: `Orçamento "${e.titulo}" (${brl(e.valor)}) parado há ${e.diasParado} dias sem retorno.` });
+          });
+        STATE.iaAlertasFiscal.forEach((a) => {
+          out.push({ tab: "ia", texto: `Fiscal da IA pausou conversa e pediu sua orientação: ${a}` });
+        });
+        const pendentesRegua = STATE.regua.filter((r) => !r.enviado).length;
+        if (pendentesRegua) {
+          out.push({ tab: "regua", texto: `${pendentesRegua} lembrete(s) da régua (pós-venda, orçamento parado ou data especial) prontos para hoje.` });
+        }
+        return out;
+      }
+
+      function renderBell() {
+        const itens = alertasHoje();
+        const dot = document.getElementById("bellDot");
+        dot.style.display = itens.length ? "flex" : "none";
+        dot.textContent = itens.length;
+        document.getElementById("bellList").innerHTML = itens.length
+          ? itens
+              .map((a) => `<button class="bell-item" onclick="closeBell(); setTab('${a.tab}')"><i></i><span>${a.texto}</span></button>`)
+              .join("")
+          : `<div class="bell-empty">Nenhum aviso agora. Tudo em dia na Art Flor! ✓</div>`;
+      }
+
+      function toggleBell(e) {
+        e.stopPropagation();
+        document.getElementById("bellPanel").classList.toggle("open");
+      }
+
+      function closeBell() {
+        document.getElementById("bellPanel").classList.remove("open");
+      }
+
+      /* ======================= COMEMORAÇÃO (venda / fechamento) ======================= */
+      function celebrar() {
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const cores = ["#1b3b2b", "#9e6870", "#fad6dc", "#c5913c", "#27533d"];
+        const wrap = document.createElement("div");
+        wrap.style.cssText = "position:fixed;inset:0;pointer-events:none;z-index:120;overflow:hidden";
+        for (let i = 0; i < 26; i++) {
+          const p = document.createElement("span");
+          const cor = cores[i % cores.length];
+          const left = Math.random() * 100;
+          const delay = Math.random() * 0.25;
+          const dur = 1.1 + Math.random() * 0.7;
+          const w = 6 + Math.random() * 6;
+          p.style.cssText = `position:absolute;top:-16px;left:${left}%;width:${w}px;height:${w * 0.4}px;background:${cor};border-radius:2px;opacity:.9;animation:confetiCai ${dur}s ease-in ${delay}s forwards;transform:rotate(${Math.random() * 360}deg)`;
+          wrap.appendChild(p);
+        }
+        document.body.appendChild(wrap);
+        setTimeout(() => wrap.remove(), 2200);
+      }
+
+      function setTab(tab) {
+        STATE.tab = tab;
+        document.querySelectorAll("[data-tab]").forEach((b) => {
+          b.classList.toggle("active", b.dataset.tab === tab);
+        });
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function totalMes() {
+        const f = STATE.faturamentoBase;
+        return f.buques + f.eventos + f.empresas;
+      }
+
+      /* ======================= RENDER VISÃO GERAL (ENXUTA E LIMPA) ======================= */
+      function renderVisao() {
+        const total = totalMes();
+        const pct = Math.min(100, Math.round((total / STATE.metaMes) * 100));
+        const hojeTotal = STATE.hoje.buques + STATE.hoje.eventos + STATE.hoje.empresas;
+        const aReceberEventos = STATE.eventos
+          .filter((e) => e.etapa === "fechado")
+          .reduce((s, e) => s + (e.valor - e.recebido), 0);
+        const abertosEventos = STATE.eventos.filter((e) => e.etapa !== "fechado").length;
+        const aguardandoWa = STATE.conversas.filter((c) => c.aguardando).length;
+        const totalPendFech = STATE.pendentesFechamento.reduce((s, x) => s + x.valor, 0);
+
+        const frentes = [
+          { nome: "Buquês & Presentes", valor: STATE.faturamentoBase.buques, meta: 24000, cor: "rose" },
+          { nome: "Casamentos & Eventos", valor: STATE.faturamentoBase.eventos, meta: 30000, cor: "" },
+          { nome: "Empresas & Casa Florida", valor: STATE.faturamentoBase.empresas, meta: 11000, cor: "" },
+        ];
+
+        return `
+          <div class="page-head">
+            <div>
+              <h1>Visão geral</h1>
+              <p>Resumo do mês e o que precisa da sua atenção hoje na Art Flor.</p>
+            </div>
+            <button class="btn btn-primary" onclick="setTab('ia')">✨ Testar IA Atendente →</button>
+          </div>
+
+          <!-- 4 NÚMEROS ESSENCIAIS -->
+          <section class="grid-4">
+            <div class="card">
+              <span class="stat-label">Faturamento no mês</span>
+              <p class="stat-val tnum">${brl(total)}</p>
+              <p class="stat-hint tnum">${pct}% da meta (${brl(STATE.metaMes)})</p>
+            </div>
+
+            <div class="card" style="cursor:pointer" onclick="setTab('fechamento')">
+              <span class="stat-label">Vendido hoje</span>
+              <p class="stat-val good tnum">${brl(hojeTotal)}</p>
+              <p class="stat-hint" style="color:${STATE.pendentesFechamento.length ? "var(--rose-dark)" : "var(--verde)"}; font-weight:600">
+                ${STATE.pendentesFechamento.length ? `${STATE.pendentesFechamento.length} venda(s) p/ registrar →` : "Fechamento do dia zerado ✓"}
+              </p>
+            </div>
+
+            <div class="card" style="cursor:pointer" onclick="setTab('eventos')">
+              <span class="stat-label">Casamentos a receber</span>
+              <p class="stat-val tnum">${brl(aReceberEventos)}</p>
+              <p class="stat-hint">${abertosEventos} orçamento(s) em aberto →</p>
+            </div>
+
+            <div class="card tone-highlight" style="cursor:pointer" onclick="setTab('ia')">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:6px">
+                <span class="stat-label">IA Atendente hoje</span>
+                <span class="badge badge-verde">${STATE.iaModo === "pausa" ? "Pausa" : "Ativa"}</span>
+              </div>
+              <p class="stat-val good tnum">${STATE.iaAtendimentosHoje}</p>
+              <p class="stat-hint">${STATE.iaVendasForaHorario} vendas à noite · 14s →</p>
+            </div>
+          </section>
+
+          <!-- 2 BLOCOS LIMPOS: POR FRENTE + PRIORIDADES -->
+          <section class="grid-2">
+            <div class="card" style="display:flex; flex-direction:column; gap:18px">
+              <div style="display:flex; justify-content:space-between; align-items:baseline">
+                <h2 style="font-size:20px">Por frente no mês</h2>
+                <span class="badge badge-creme tnum">${pct}% da meta</span>
+              </div>
+              ${frentes
+                .map(
+                  (f) => `
+                <div>
+                  <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px">
+                    <span style="font-size:14px; font-weight:600">${f.nome}</span>
+                    <span class="font-display tnum" style="font-size:18px; font-weight:700; color:var(--verde)">${brl(f.valor)}</span>
+                  </div>
+                  <div class="progress-track" style="height:7px; margin-top:0">
+                    <div class="progress-fill ${f.cor}" style="width:${Math.min(100, Math.round((f.valor / f.meta) * 100))}%"></div>
+                  </div>
+                </div>`,
+                )
+                .join("")}
+            </div>
+
+            <div class="card" style="display:flex; flex-direction:column; gap:12px">
+              <div style="display:flex; justify-content:space-between; align-items:center">
+                <h2 style="font-size:20px">Prioridades de hoje</h2>
+                <span class="badge badge-blush">Ação rápida</span>
+              </div>
+              <ul class="list" style="border:1px solid var(--borda); border-radius:14px">
+                <li style="cursor:pointer" onclick="setTab('fechamento')">
+                  <span style="font-size:13.5px">
+                    ${
+                      STATE.pendentesFechamento.length
+                        ? `<strong>${STATE.pendentesFechamento.length} venda(s)</strong> no WhatsApp sem registro (${brl(totalPendFech)})`
+                        : `<strong>Fechamento em dia</strong> · todas as vendas registradas`
+                    }
+                  </span>
+                  <span style="font-size:12.5px; color:var(--verde); font-weight:700; white-space:nowrap">${STATE.pendentesFechamento.length ? "Registrar →" : "Ver →"}</span>
+                </li>
+                <li style="cursor:pointer" onclick="setTab('whatsapp')">
+                  <span style="font-size:13.5px"><strong>${aguardandoWa} cliente(s)</strong> aguardando no WhatsApp</span>
+                  <span style="font-size:12.5px; color:var(--verde); font-weight:700; white-space:nowrap">Abrir →</span>
+                </li>
+                <li style="cursor:pointer" onclick="setTab('eventos')">
+                  <span style="font-size:13.5px"><strong>Casamento R$ 24 mil</strong> parado há 4 dias</span>
+                  <span style="font-size:12.5px; color:var(--rose-dark); font-weight:700; white-space:nowrap">Cobrar →</span>
+                </li>
+              </ul>
+            </div>
+          </section>
+        `;
+      }
+
+      /* ======================= RENDER FECHAMENTO ======================= */
+      function renderFechamento() {
+        const totalReg = STATE.registradasHoje.reduce((s, r) => s + r.valor, 0);
+        return `
+          <div class="page-head">
+            <div>
+              <h1>Fechamento do dia</h1>
+              <p>O CRM lê as conversas de hoje no (85) 99252-7611 e separa quem mandou comprovante ou combinou entrega sem estar lançado.</p>
+            </div>
+            <button class="btn btn-primary" onclick="registrarVendaRapida()">+ Registrar venda de balcão</button>
+          </div>
+
+          <section class="grid-4">
+            <div class="card"><span class="stat-label">Falta registrar</span><p class="stat-val alert tnum">${STATE.pendentesFechamento.length}</p><p class="stat-hint">sinal forte no WhatsApp</p></div>
+            <div class="card"><span class="stat-label">Registradas hoje</span><p class="stat-val good tnum">${STATE.registradasHoje.length}</p><p class="stat-hint tnum">${brl(totalReg)} no caixa</p></div>
+            <div class="card"><span class="stat-label">Conversas hoje</span><p class="stat-val tnum">34</p><p class="stat-hint">número único Art Flor</p></div>
+            <div class="card"><span class="stat-label">Tempo de resposta</span><p class="stat-val tnum">6 min</p><p class="stat-hint">mediana comercial</p></div>
+          </section>
+
+          <section>
+            <div class="section-title">
+              <h2>Conversas com cara de venda (1 clique para lançar)</h2>
+              <p>Clique em "Confirmar e registrar" para ver o valor somar automaticamente no faturamento.</p>
+            </div>
+            ${
+              STATE.pendentesFechamento.length === 0
+                ? `<div class="card tone-highlight"><h3 style="font-size:20px; color:var(--verde)">Tudo registrado ✓</h3><p style="font-size:13.5px; margin-top:4px; color:var(--muted)">Todas as vendas detectadas no WhatsApp hoje já estão no financeiro e na ficha das clientes.</p></div>`
+                : `<div style="display:flex; flex-direction:column; gap:12px">
+                    ${STATE.pendentesFechamento
+                      .map(
+                        (p) => `
+                      <div class="card" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px">
+                        <div style="min-width:260px; flex:1">
+                          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px">
+                            <strong style="font-size:15.5px; cursor:pointer; text-decoration:underline" onclick="openDrawer('${p.clienteId}')">${p.nome}</strong>
+                            <span class="badge badge-creme">${p.telefone}</span>
+                            <span class="badge badge-verde">${p.frente}</span>
+                            <span style="font-size:12px; color:var(--muted)">${p.hora}</span>
+                          </div>
+                          <p style="font-size:13px; color:var(--rose-dark); font-weight:600; margin-top:6px">Detectado: ${p.sinal}</p>
+                          <p style="font-size:13.5px; margin-top:4px">${p.itens} · <span style="color:var(--muted)">${p.entrega}</span></p>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap">
+                          <span class="font-display tnum" style="font-size:24px; font-weight:700; color:var(--verde)">${brl(p.valor)}</span>
+                          <button class="btn btn-primary" onclick="confirmarFechamento('${p.id}')">Confirmar e registrar ✓</button>
+                          <button class="btn btn-ghost btn-sm" onclick="dispensarFechamento('${p.id}')">Não foi venda</button>
+                        </div>
+                      </div>`,
+                      )
+                      .join("")}
+                  </div>`
+            }
+          </section>
+
+          <section>
+            <div class="section-title">
+              <h2>Já registradas hoje</h2>
+              <p>${STATE.registradasHoje.length} venda(s) · ${brl(totalReg)}</p>
+            </div>
+            <div class="card pad-0">
+              <ul class="list">
+                ${STATE.registradasHoje
+                  .map(
+                    (r) => `
+                  <li>
+                    <div>
+                      <strong style="font-size:14px">${r.nome}</strong>
+                      <span class="badge badge-creme" style="margin-left:8px">${r.frente}</span>
+                      <p style="font-size:12.5px; color:var(--muted); margin-top:2px">${r.itens} · ${r.hora}</p>
+                    </div>
+                    <strong class="tnum" style="color:var(--verde)">${brl(r.valor)}</strong>
+                  </li>`,
+                  )
+                  .join("")}
+              </ul>
+            </div>
+          </section>
+        `;
+      }
+
+      /* ======================= RENDER IA ATENDENTE ======================= */
+      function setIaModo(modo) {
+        STATE.iaModo = modo;
+        const label = modo === "24h" ? "Ativa 24 horas" : modo === "noite" ? "Ativa só fora do horário (17h–8h e dom)" : "Pausada (somente equipe humana)";
+        showToast(`IA Atendente alterada para: ${label}`);
+        render();
+      }
+
+      function rodarCenarioIa(tipo) {
+        STATE.iaCenarioAtivo = tipo;
+        STATE.iaAtendimentosHoje++;
+        if (tipo === "noite") {
+          STATE.iaChat = [
+            { dir: "in", hora: "21:32", txt: "Boa noite! Sei que já passou do horário, mas esqueci o aniversário de casamento amanhã cedo. Vocês entregam na Aldeota às 9h?" },
+            { dir: "ia", hora: "21:32", txt: "Boa noite! Que bom que você nos chamou — ainda dá tempo sim de fazer essa surpresa especial amanhã às 9h na Aldeota. Tenho duas opções lindas com flores frescas da manhã:\n• Buquê Jardim Blush (24 rosas nobres + orquídeas) — R$ 340\n• Clássico Paixão (18 rosas colombianas vermelhas) — R$ 310\nOs dois já incluem cartão manuscrito. Qual você prefere?" },
+            { dir: "in", hora: "21:34", txt: "Quero o Jardim Blush! Escreve no cartão: 'Te amo hoje e sempre, meu bem'." },
+            { dir: "ia", hora: "21:34", txt: "Perfeito, anotado com todo carinho! Ficou Buquê Jardim Blush (R$ 340) + entrega amanhã 9h na Aldeota + cartão manuscrito. Para já reservar as flores da manhã, pode fazer o Pix (total ou 50% de sinal = R$ 170) na chave CNPJ da Art Flor e me mandar o comprovante por aqui." },
+          ];
+          STATE.iaFicha = {
+            frente: "Buquês & Presentes",
+            cliente: "Cliente WhatsApp · 21h32",
+            item: "Buquê Jardim Blush (24 rosas + orquídeas)",
+            entrega: "Amanhã · 9h · Aldeota",
+            cartao: "“Te amo hoje e sempre, meu bem”",
+            pagamento: "Pix enviado (R$ 340 ou sinal 50% = R$ 170)",
+            acaoCrm: "Conversa salva + venda pré-montada para a equipe às 8h",
+            status: "Aguardando comprovante Pix",
+          };
+          showToast("Cenário 1 carregado: venda conduzida às 21h32 sem ninguém na loja!");
+        } else if (tipo === "pix") {
+          STATE.iaVendasForaHorario++;
+          STATE.iaChat = [
+            { dir: "in", hora: "21:37", txt: "[Comprovante Pix enviado — R$ 170,00 (50% de sinal) · Art Flor Floricultura]" },
+            { dir: "ia", hora: "21:37", txt: "Comprovante de R$ 170,00 (50% de sinal) confirmado com sucesso! Seu Buquê Jardim Blush já está reservado para entrega amanhã às 9h na Aldeota, com o cartão manuscrito. O restante (R$ 170,00) pode acertar na entrega. Muito obrigada pelo carinho com a Art Flor!" },
+          ];
+          STATE.iaFicha = {
+            frente: "Buquês & Presentes",
+            cliente: "Pedro Henrique (atendido às 21h37)",
+            item: "Buquê Jardim Blush · sinal 50% pago",
+            entrega: "Amanhã · 9h · Aldeota",
+            cartao: "“Te amo hoje e sempre, meu bem”",
+            pagamento: "Sinal R$ 170 confirmado · Falta R$ 170 na entrega",
+            acaoCrm: "Lançado automaticamente no Fechamento do Dia!",
+            status: "Venda confirmada pela IA ✓",
+          };
+          STATE.pendentesFechamento.unshift({
+            id: "ia-pix-" + Date.now(),
+            clienteId: "c1",
+            nome: "Pedro Henrique (IA 21h37)",
+            telefone: "(85) 99701-4420",
+            hora: "21:37 (IA)",
+            frente: "Buquês & Presentes",
+            sinal: "Comprovante Pix 50% validado pela IA · falta R$ 170 na entrega",
+            itens: "Buquê Jardim Blush + cartão manuscrito",
+            valor: 170,
+            entrega: "Amanhã · 9h · Aldeota",
+          });
+          celebrar();
+          showToast("IA validou o Pix de 50% e lançou automaticamente no Fechamento do Dia!");
+        } else if (tipo === "noiva") {
+          STATE.iaChat = [
+            { dir: "in", hora: "19:15", txt: "Oi! Meu casamento vai ser dia 12/09/2027 na Praia do Futuro para 200 convidados. Vocês fazem arco floral e mesa de doces?" },
+            { dir: "ia", hora: "19:15", txt: "Que alegria fazer parte desse sonho! Fazemos sim — a Art Flor decora casamentos em Fortaleza desde 1991 (nota 5,0 no Casamentos.com.br). Já anotei: 12/09/2027, Praia do Futuro, 200 convidados, arco floral + mesa de doces. Você já tem cerimonialista e prefere paleta clássica branco/verde ou com tons rosados?" },
+            { dir: "in", hora: "19:18", txt: "Minha cerimonialista é a Ivana Castro! Quero branco, verde e um toque de rosa bem suave." },
+            { dir: "ia", hora: "19:18", txt: "Que combinação atemporal — e adoramos trabalhar com a Ivana Castro! Já abri sua pasta no nosso Funil de Casamentos com tudo anotado. Amanhã cedo nossa especialista em eventos te chama aqui mesmo para agendarmos uma conversa na loja da Aldeota!" },
+          ];
+          STATE.iaFicha = {
+            frente: "Casamentos & Eventos (Alto ticket)",
+            cliente: "Beatriz & Gabriel (Noiva)",
+            item: "Arco floral + Mesa de doces (200 convidados)",
+            entrega: "12/09/2027 · Praia do Futuro",
+            cartao: "Paleta: branco, verde e toque blush",
+            pagamento: "Orçamento sob medida (est. R$ 22.000)",
+            acaoCrm: "Card criado no Funil de Casamentos + repasse humano!",
+            status: "Qualificada pela IA · Pronta para a equipe",
+          };
+          STATE.eventos.unshift({
+            id: "ev-ia-" + Date.now(),
+            titulo: "Casamento Beatriz & Gabriel (via IA)",
+            cerimonialista: "Ivana Castro",
+            data: "12/09/2027",
+            valor: 22000,
+            recebido: 0,
+            etapa: "novo",
+            diasParado: 0,
+            clienteId: "c2",
+          });
+          showToast("IA qualificou a noiva e criou o card no Funil de Casamentos!");
+        } else if (tipo === "fiscal") {
+          STATE.iaChat = [
+            { dir: "in", hora: "16:40", txt: "Preciso de 40 peônias importadas holandesas entregues no Eusébio hoje às 18h30, consegue fazer por R$ 400?" },
+            { dir: "ia", hora: "16:40", txt: "Obrigada pelo carinho em nos procurar! Como peônias importadas dependem de conferência direta da nossa câmara fria e da rota para o Eusébio neste horário, já acionei a nossa equipe agora mesmo para confirmar direitinho e te responder sem prometer o que não podemos cumprir. Só um minutinho!" },
+          ];
+          STATE.iaFicha = {
+            frente: "Exceção fora do padrão · Fiscal acionado",
+            cliente: "Pedido especial (peônias + Eusébio)",
+            item: "40 peônias importadas · fora do catálogo padrão",
+            entrega: "Eusébio · hoje 18h30 (fora da rota padrão)",
+            cartao: "—",
+            pagamento: "IA NÃO confirmou preço nem estoque",
+            acaoCrm: "Conversa pausada + aviso disparado no Sino da dona!",
+            status: "🛡️ Pausada pelo Fiscal — aguardando a dona",
+          };
+          STATE.iaAlertasFiscal.unshift("Pedido especial (40 peônias + Eusébio às 18h30) — IA não chutou preço/estoque e aguarda seu OK.");
+          showToast("Fiscal de segurança ativado: IA pausou e mandou alerta no Sino de avisos!");
+        }
+        render();
+      }
+
+      function responderTesteLivreIa(e) {
+        e.preventDefault();
+        const inp = document.getElementById("iaTestInput");
+        const txt = inp.value.trim();
+        if (!txt) return;
+        inp.value = "";
+        STATE.iaAtendimentosHoje++;
+        STATE.iaChat.push({ dir: "in", hora: "Agora", txt });
+        render();
+
+        setTimeout(() => {
+          const t = txt.toLowerCase();
+          let resp = "";
+          if (t.includes("casamento") || t.includes("noiva") || t.includes("festa") || t.includes("arco")) {
+            resp = "Que momento especial! Aqui na Art Flor cuidamos de cada detalhe da decoração desde 1991. Me conta a data prevista, o local e o número aproximado de convidados para eu já deixar tudo organizado no nosso Funil de Casamentos para a nossa equipe?";
+            STATE.iaFicha.frente = "Casamentos & Eventos";
+            STATE.iaFicha.acaoCrm = "Qualificando noiva para o Funil de Casamentos";
+          } else if (t.includes("pix") || t.includes("comprovante") || t.includes("paguei") || t.includes("50%")) {
+            resp = "Perfeito! Recebemos Pix total ou 50% de sinal para encomendas. Assim que o comprovante cai aqui, eu mesma confiro o valor, registro no Fechamento do Dia da loja e já encaminho para a montagem das floristas!";
+            STATE.iaFicha.pagamento = "Pix / sinal 50% orientado pela IA";
+          } else if (t.includes("namorad") || t.includes("mãe") || t.includes("mae") || t.includes("natal")) {
+            resp = "Nessas datas especiais a nossa agenda enche rápido, mas comigo no WhatsApp você já garante sua reserva em menos de 1 minuto! Quer ver nossos buquês em destaque e já escolher o horário de entrega em Fortaleza?";
+            STATE.iaFicha.frente = "Campanha Sazonal · Reserva antecipada";
+          } else if (t.includes("empresa") || t.includes("corporat") || t.includes("casa florida") || t.includes("assinatura")) {
+            resp = "Atendemos empresas em Fortaleza com flores personalizadas (como ações em shoppings e convenções) e também temos a assinatura Casa Florida para manter clínicas, escritórios e casas sempre floridos! Quantas unidades ou qual frequência você imagina?";
+            STATE.iaFicha.frente = "Empresas & Casa Florida";
+          } else if (t.includes("desconto") || t.includes("fiado") || t.includes("peonia") || t.includes("peônia") || t.includes("eusebio") || t.includes("eusébio")) {
+            resp = "Para te dar uma resposta 100% segura sobre essa condição especial, vou chamar a nossa equipe agora mesmo e pausar por aqui para não te passar nada errado. Já já te respondemos!";
+            STATE.iaFicha.status = "🛡️ Fiscal pausou e chamou a dona";
+            STATE.iaAlertasFiscal.unshift(`Cliente pediu condição especial (“${txt.slice(0, 48)}”) — aguardando sua decisão.`);
+          } else {
+            resp = "Com todo carinho! Na Art Flor entregamos hoje na Aldeota, Meireles, Cocó e toda Fortaleza. Temos o Buquê Jardim Blush (R$ 340), o Clássico Paixão com 18 rosas colombianas (R$ 310) e a Orquídea Phalaenopsis em cerâmica (R$ 290), todos com cartão manuscrito. Qual combina mais com a pessoa que você quer emocionar?";
+            STATE.iaFicha.frente = "Buquês & Presentes";
+            STATE.iaFicha.status = "Atendendo e montando pedido";
+          }
+          STATE.iaChat.push({ dir: "ia", hora: "Agora", txt: resp });
+          render();
+          const box = document.getElementById("iaSimMessages");
+          if (box) box.scrollTop = box.scrollHeight;
+        }, 500);
+      }
+
+      function toggleAssumirHumano(id) {
+        const c = STATE.conversas.find((x) => x.id === id);
+        if (!c) return;
+        c.modoHumano = !c.modoHumano;
+        showToast(c.modoHumano ? `Você assumiu a conversa de ${c.nome} — IA pausada neste chat.` : `Conversa de ${c.nome} devolvida para a IA Atendente.`);
+        render();
+      }
+
+      function renderIa() {
+        return `
+          <div class="page-head">
+            <div>
+              <h1>✨ IA Atendente da Art Flor · Ao Vivo</h1>
+              <p>A mesma tecnologia que já atende e fecha vendas reais no WhatsApp todos os dias — treinada no catálogo, nos horários e no tom acolhedor da Art Flor.</p>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap">
+              <button class="chip-btn ${STATE.iaModo === "24h" ? "active" : ""}" onclick="setIaModo('24h')">● Ativa 24h</button>
+              <button class="chip-btn ${STATE.iaModo === "noite" ? "active" : ""}" onclick="setIaModo('noite')">🌙 Só fora do horário</button>
+              <button class="chip-btn ${STATE.iaModo === "pausa" ? "active" : ""}" onclick="setIaModo('pausa')">⏸ Pausada (humano)</button>
+            </div>
+          </div>
+
+          <section class="grid-4">
+            <div class="card"><span class="stat-label">Atendimentos IA hoje</span><p class="stat-val good tnum">${STATE.iaAtendimentosHoje}</p><p class="stat-hint">no WhatsApp (85) 99252-7611</p></div>
+            <div class="card"><span class="stat-label">Vendas fora do horário</span><p class="stat-val tnum">${STATE.iaVendasForaHorario}</p><p class="stat-hint">noite, feriados e domingos</p></div>
+            <div class="card"><span class="stat-label">Tempo médio de resposta</span><p class="stat-val good tnum">14s</p><p class="stat-hint">mesmo no Dia dos Namorados</p></div>
+            <div class="card"><span class="stat-label">Trava do Fiscal</span><p class="stat-val tnum">100%</p><p class="stat-hint">nunca chuta preço nem estoque</p></div>
+          </section>
+
+          <section>
+            <div class="section-title">
+              <h2>1. Clique em um cenário real para ver a IA trabalhando na hora</h2>
+              <p>Cada cenário executa a ação real dentro do CRM (Fechamento do Dia, Funil de Casamentos ou Sino de Avisos).</p>
+            </div>
+            <div class="ia-scenarios">
+              <button class="ia-scen-btn ${STATE.iaCenarioAtivo === "noite" ? "active" : ""}" onclick="rodarCenarioIa('noite')">
+                <strong>🌙 Buquê às 21h30 (loja fechada)</strong>
+                <span>Cliente lembra do aniversário à noite; IA sugere buquês, anota o cartão e envia o Pix.</span>
+              </button>
+              <button class="ia-scen-btn ${STATE.iaCenarioAtivo === "pix" ? "active" : ""}" onclick="rodarCenarioIa('pix')">
+                <strong>💸 Comprovante Pix 50% (lança no CRM)</strong>
+                <span>IA confere o comprovante de sinal, confirma a entrega e já joga no Fechamento do Dia!</span>
+              </button>
+              <button class="ia-scen-btn ${STATE.iaCenarioAtivo === "noiva" ? "active" : ""}" onclick="rodarCenarioIa('noiva')">
+                <strong>💍 Noiva pedindo casamento (cria card)</strong>
+                <span>IA colhe data, local e cerimonialista e abre automaticamente no Funil de Casamentos.</span>
+              </button>
+              <button class="ia-scen-btn ${STATE.iaCenarioAtivo === "fiscal" ? "active" : ""}" onclick="rodarCenarioIa('fiscal')">
+                <strong>🛡️ Pedido fora do padrão (Fiscal em ação)</strong>
+                <span>Cliente pede peônias raras no Eusébio: IA NÃO inventa, pausa e chama a dona no Sino.</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="ia-layout">
+            <!-- Simulador de chat -->
+            <div class="wa-chat" style="min-height: 440px">
+              <div class="wa-chat-head">
+                <div>
+                  <strong style="font-size: 15px">Simulador do WhatsApp · IA Art Flor</strong>
+                  <p style="font-size: 12px; color: var(--muted)">Digite abaixo como se fosse um cliente para testar a IA ao vivo na reunião</p>
+                </div>
+                <span class="badge badge-verde">${STATE.iaModo === "pausa" ? "Pausada" : "IA respondendo"}</span>
+              </div>
+              <div class="wa-messages" id="iaSimMessages" style="max-height: 360px">
+                ${STATE.iaChat
+                  .map(
+                    (m) => `
+                  <div class="bubble ${m.dir}" style="white-space: pre-line">
+                    <div>${m.txt}</div>
+                    <div class="bubble-meta">${m.dir === "ia" ? "✨ IA Art Flor · " : "Cliente · "}${m.hora}</div>
+                  </div>`,
+                  )
+                  .join("")}
+              </div>
+              <form class="wa-compose" onsubmit="responderTesteLivreIa(event)">
+                <input id="iaTestInput" class="input" placeholder="Fale como cliente: ex. 'Quero rosas para hoje', 'Orçar casamento', 'Quero desconto'..." autocomplete="off" />
+                <button type="submit" class="btn btn-primary">Testar IA</button>
+              </form>
+            </div>
+
+            <!-- Ficha estruturada em tempo real -->
+            <div style="display:flex; flex-direction:column; gap:14px">
+              <div class="card tone-highlight">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px">
+                  <span class="stat-label">Ficha montada pela IA</span>
+                  <span class="badge badge-verde">${STATE.iaFicha.status}</span>
+                </div>
+                <div class="ia-ficha-row"><span>Frente</span><strong>${STATE.iaFicha.frente}</strong></div>
+                <div class="ia-ficha-row"><span>Cliente</span><strong>${STATE.iaFicha.cliente}</strong></div>
+                <div class="ia-ficha-row"><span>Pedido</span><strong>${STATE.iaFicha.item}</strong></div>
+                <div class="ia-ficha-row"><span>Entrega / Data</span><strong>${STATE.iaFicha.entrega}</strong></div>
+                <div class="ia-ficha-row"><span>Cartão / Detalhes</span><strong>${STATE.iaFicha.cartao}</strong></div>
+                <div class="ia-ficha-row"><span>Pagamento</span><strong>${STATE.iaFicha.pagamento}</strong></div>
+                <div class="ia-ficha-row"><span>Ação no CRM</span><strong style="color:var(--verde)">${STATE.iaFicha.acaoCrm}</strong></div>
+              </div>
+
+              <div class="card">
+                <span class="stat-label">Como protegemos a marca Art Flor</span>
+                <ul style="list-style:none; display:flex; flex-direction:column; gap:8px; margin-top:10px; font-size:13px; color:var(--espresso)">
+                  <li>✦ <strong>Tom clássico e carinhoso:</strong> conversa natural, nunca menu numérico tipo “digite 1”.</li>
+                  <li>✦ <strong>Dona sempre no comando:</strong> assuma qualquer conversa em 1 clique ou deixe só fora do horário.</li>
+                  <li>✦ <strong>Fiscal automático:</strong> se faltar flor no estoque ou surgir pedido fora da regra, pausa e te pergunta no WhatsApp.</li>
+                  <li>✦ <strong>Escala em datas de pico:</strong> atende 50 clientes ao mesmo tempo no Dia dos Namorados e Dia das Mães sem perder venda.</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      /* ======================= RENDER WHATSAPP ======================= */
+      function renderWhatsapp() {
+        const lista = STATE.conversas.filter((c) => {
+          if (STATE.waFilter === "aguardando") return c.aguardando;
+          if (STATE.waFilter === "todas") return true;
+          return c.frente === STATE.waFilter;
+        });
+        const atual = STATE.conversas.find((c) => c.id === STATE.waSelectedId) || lista[0] || STATE.conversas[0];
+        const cli = STATE.clientes.find((x) => x.id === atual.clienteId);
+
+        return `
+          <div class="page-head">
+            <div>
+              <h1>WhatsApp organizado · (85) 99252-7611</h1>
+              <p>O mesmo número da Art Flor, mas agora sem misturar buquê urgente de hoje com orçamento de casamento de R$ 20 mil.</p>
+            </div>
+          </div>
+
+          <div class="wa-shell">
+            <!-- Lista -->
+            <div class="wa-list">
+              <div class="wa-filters">
+                ${[
+                  ["todas", "Todas"],
+                  ["aguardando", "Aguardando"],
+                  ["Buquês hoje", "Buquês"],
+                  ["Casamentos", "Casamentos"],
+                  ["Empresas", "Empresas"],
+                ]
+                  .map(
+                    ([k, label]) =>
+                      `<button class="chip-btn ${STATE.waFilter === k ? "active" : ""}" onclick="setWaFilter('${k}')">${label}</button>`,
+                  )
+                  .join("")}
+              </div>
+              <div style="overflow-y:auto; flex:1">
+                ${lista
+                  .map(
+                    (c) => `
+                  <div class="wa-thread-item ${c.id === atual.id ? "active" : ""}" onclick="selectWa('${c.id}')">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:6px">
+                      <strong style="font-size:13.5px">${c.nome}</strong>
+                      <span style="font-size:11px; color:var(--muted)">${c.ultimaHora}</span>
+                    </div>
+                    <div style="margin-top:4px; display:flex; align-items:center; gap:6px">
+                      <span class="badge ${c.frente === "Casamentos" ? "badge-blush" : c.frente === "Empresas" ? "badge-ouro" : "badge-verde"}" style="font-size:10px">${c.frente}</span>
+                      ${c.aguardando ? `<span class="badge badge-alerta" style="font-size:10px">esperando</span>` : ""}
+                    </div>
+                    <p style="font-size:12px; color:var(--muted); margin-top:5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis">${c.preview}</p>
+                  </div>`,
+                  )
+                  .join("")}
+              </div>
+            </div>
+
+            <!-- Chat -->
+            <div class="wa-chat">
+              <div class="wa-chat-head">
+                <div>
+                  <strong style="font-size:15px">${atual.nome}</strong>
+                  <p style="font-size:12px; color:var(--muted)">${atual.telefone} · ${atual.frente}</p>
+                </div>
+                <div style="display:flex; gap:6px; flex-wrap:wrap">
+                  <button class="btn btn-ghost btn-sm" onclick="toggleAssumirHumano('${atual.id}')">${atual.modoHumano ? "🤖 Devolver p/ IA" : "✋ Assumir (humano)"}</button>
+                  <button class="btn btn-ghost btn-sm" onclick="sugerirIaWa('${atual.id}')">✨ Sugestão IA</button>
+                  <button class="btn btn-primary btn-sm" onclick="openDrawer('${atual.clienteId}')">Ficha 360º</button>
+                </div>
+              </div>
+              <div class="wa-messages" id="waMessages">
+                ${atual.mensagens
+                  .map(
+                    (m) => `
+                  <div class="bubble ${m.dir}">
+                    <div>${m.txt}</div>
+                    <div class="bubble-meta">${m.dir === "ia" ? "IA fora do horário · " : m.dir === "out" ? "Equipe Art Flor · " : ""}${m.hora}</div>
+                  </div>`,
+                  )
+                  .join("")}
+              </div>
+              <form class="wa-compose" onsubmit="enviarMsgWa(event, '${atual.id}')">
+                <input id="waInput" class="input" placeholder="Responder pelo WhatsApp da Art Flor..." autocomplete="off" />
+                <button type="submit" class="btn btn-wa">Enviar</button>
+              </form>
+            </div>
+
+            <!-- Resumo lateral da cliente -->
+            <div class="card" style="display:flex; flex-direction:column; gap:14px">
+              <div>
+                <span class="stat-label">Sobre a cliente</span>
+                <h3 style="font-size:20px; margin-top:4px">${cli ? cli.nome : atual.nome}</h3>
+                <span class="badge badge-blush" style="margin-top:6px">${cli ? cli.segmento : "Cliente"}</span>
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px">
+                <div style="background:var(--creme); padding:10px; border-radius:12px">
+                  <span class="stat-label" style="font-size:10px">Total gasto</span>
+                  <p class="font-display tnum" style="font-size:18px; font-weight:700; margin-top:2px">${brl(cli ? cli.ltv : 0)}</p>
+                </div>
+                <div style="background:var(--creme); padding:10px; border-radius:12px">
+                  <span class="stat-label" style="font-size:10px">Compras</span>
+                  <p class="font-display tnum" style="font-size:18px; font-weight:700; margin-top:2px">${cli ? cli.compras : 0}</p>
+                </div>
+              </div>
+              <div>
+                <span class="stat-label" style="font-size:10px">Datas importantes</span>
+                <p style="font-size:12.5px; margin-top:4px; line-height:1.45">${cli ? cli.datas : "—"}</p>
+              </div>
+              <div>
+                <span class="stat-label" style="font-size:10px">Etiquetas</span>
+                <div style="display:flex; flex-wrap:wrap; gap:5px; margin-top:6px">
+                  ${(cli ? cli.tags : []).map((t) => `<span class="badge badge-creme">${t}</span>`).join("")}
+                </div>
+              </div>
+              <button class="btn btn-primary btn-sm" style="margin-top:auto" onclick="openDrawer('${atual.clienteId}')">Ver histórico completo →</button>
+            </div>
+          </div>
+        `;
+      }
+
+      /* ======================= RENDER CASAMENTOS & EVENTOS ======================= */
+      function renderEventos() {
+        const etapas = [
+          ["novo", "Novo pedido", "badge-creme"],
+          ["orcamento", "Orçamento enviado", "badge-ouro"],
+          ["negociacao", "Negociação", "badge-blush"],
+          ["fechado", "Fechado / Ganho", "badge-verde"],
+        ];
+        const fechados = STATE.eventos.filter((e) => e.etapa === "fechado");
+        const totalFechado = fechados.reduce((s, e) => s + e.valor, 0);
+        const totalRecebido = fechados.reduce((s, e) => s + e.recebido, 0);
+        const totalAReceber = totalFechado - totalRecebido;
+
+        return `
+          <div class="page-head">
+            <div>
+              <h1>Casamentos &amp; Eventos · Funil + Contas a Receber</h1>
+              <p>Acompanhe cada noiva, cerimonialista parceira, orçamento em aberto e parcelas até o dia da festa.</p>
+            </div>
+          </div>
+
+          <section class="grid-3">
+            <div class="card"><span class="stat-label">Em negociação no funil</span><p class="stat-val tnum">${brl(STATE.eventos.filter((e) => e.etapa !== "fechado").reduce((s, e) => s + e.valor, 0))}</p><p class="stat-hint">${STATE.eventos.filter((e) => e.etapa !== "fechado").length} eventos em aberto</p></div>
+            <div class="card"><span class="stat-label">Eventos fechados · Já recebido</span><p class="stat-val good tnum">${brl(totalRecebido)}</p><p class="stat-hint">de ${brl(totalFechado)} contratados</p></div>
+            <div class="card"><span class="stat-label">Saldo a receber até os eventos</span><p class="stat-val alert tnum">${brl(totalAReceber)}</p><p class="stat-hint">controlado parcela por parcela</p></div>
+          </section>
+
+          <section>
+            <div class="section-title">
+              <h2>Funil comercial de eventos</h2>
+              <p>Clique em "Avançar etapa" para simular o andamento de uma proposta.</p>
+            </div>
+            <div class="kanban">
+              ${etapas
+                .map(([key, nome, badgeCls]) => {
+                  const cards = STATE.eventos.filter((e) => e.etapa === key);
+                  return `
+                  <div class="kanban-col">
+                    <div class="kanban-head">
+                      <span class="badge ${badgeCls}">${nome}</span>
+                      <strong class="tnum" style="font-size:12px; color:var(--muted)">${cards.length}</strong>
+                    </div>
+                    ${cards
+                      .map(
+                        (e) => `
+                      <div class="deal-card">
+                        <strong style="font-size:13.5px; cursor:pointer" onclick="openDrawer('${e.clienteId}')">${e.titulo}</strong>
+                        <p style="font-size:12px; color:var(--muted)">Data: <strong>${e.data}</strong> · ${e.cerimonialista}</p>
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:2px">
+                          <span class="font-display tnum" style="font-size:18px; font-weight:700; color:var(--verde)">${brl(e.valor)}</span>
+                          ${e.diasParado >= 3 ? `<span class="badge badge-alerta">${e.diasParado}d parado</span>` : ""}
+                        </div>
+                        ${
+                          e.etapa !== "fechado"
+                            ? `<button class="btn btn-ghost btn-sm" style="margin-top:4px; width:100%" onclick="avancarEvento('${e.id}')">Avançar etapa →</button>`
+                            : `<div style="margin-top:4px">
+                                <div class="progress-track" style="margin-top:4px"><div class="progress-fill" style="width:${Math.round((e.recebido / e.valor) * 100)}%"></div></div>
+                                <p style="font-size:11px; color:var(--muted); margin-top:4px" class="tnum">Recebido ${brl(e.recebido)} · Falta ${brl(e.valor - e.recebido)}</p>
+                                ${e.valor > e.recebido ? `<button class="btn btn-primary btn-sm" style="margin-top:6px; width:100%" onclick="receberParcela('${e.id}')">+ Registrar parcela</button>` : `<span class="badge badge-verde" style="margin-top:6px">Quitado ✓</span>`}
+                              </div>`
+                        }
+                      </div>`,
+                      )
+                      .join("")}
+                  </div>`;
+                })
+                .join("")}
+            </div>
+          </section>
+        `;
+      }
+
+      /* ======================= RENDER RÉGUA & DATAS ======================= */
+      function renderRegua() {
+        const pendentes = STATE.regua.filter((r) => !r.enviado);
+        return `
+          <div class="page-head">
+            <div>
+              <h1>Régua automática &amp; Datas comemorativas</h1>
+              <p>O segredo de uma floricultura crescer sem depender só de anúncio: nunca esquecer um pós-venda, orçamento parado ou data especial da cliente.</p>
+            </div>
+            ${
+              pendentes.length > 0
+                ? `<button class="btn btn-primary" onclick="dispararTodosRegua()">Disparar ${pendentes.length} mensagens de hoje</button>`
+                : `<span class="badge badge-verde" style="padding:8px 14px; font-size:12.5px">✓ Todos os disparos de hoje enviados</span>`
+            }
+          </div>
+
+          <section class="grid-3">
+            <div class="card"><span class="stat-label">Retorno da régua (30 dias)</span><p class="stat-val good tnum">R$ 11.480</p><p class="stat-hint">31 compras de quem recebeu lembrete</p></div>
+            <div class="card"><span class="stat-label">Taxa de resposta</span><p class="stat-val tnum">46%</p><p class="stat-hint">mensagens no tom afetivo da Art Flor</p></div>
+            <div class="card"><span class="stat-label">Datas salvas na base</span><p class="stat-val tnum">412</p><p class="stat-hint">aniversários, casamentos e assinaturas</p></div>
+          </section>
+
+          <section class="card pad-0">
+            <ul class="list">
+              ${STATE.regua
+                .map(
+                  (r) => `
+                <li>
+                  <div style="flex:1; min-width:260px">
+                    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px">
+                      <strong style="font-size:14.5px; cursor:pointer" onclick="openDrawer('${r.clienteId}')">${r.nome}</strong>
+                      <span class="badge ${r.tipo.includes("Orçamento") ? "badge-alerta" : r.tipo.includes("Data") ? "badge-blush" : "badge-verde"}">${r.tipo}</span>
+                    </div>
+                    <p style="font-size:12px; color:var(--muted); margin-top:3px">${r.motivo}</p>
+                    <p style="font-size:13px; margin-top:6px; background:var(--creme); padding:9px 12px; border-radius:10px; border-left:3px solid var(--verde)">“${r.mensagem}”</p>
+                  </div>
+                  <div>
+                    ${
+                      r.enviado
+                        ? `<span class="badge badge-verde">Enviado ✓</span>`
+                        : `<button class="btn btn-wa btn-sm" onclick="dispararUmRegua('${r.id}')">Enviar agora</button>`
+                    }
+                  </div>
+                </li>`,
+                )
+                .join("")}
+            </ul>
+          </section>
+        `;
+      }
+
+      /* ======================= RENDER CLIENTES ======================= */
+      function renderClientes() {
+        const segs = ["todos", "VIP", "Recorrente", "Noiva / Evento", "Corporativo", "Em risco"];
+        const lista = STATE.clientes.filter((c) => {
+          const okSeg = STATE.clientFilter === "todos" || c.segmento === STATE.clientFilter;
+          const q = STATE.clientQuery.trim().toLowerCase();
+          const okQ = !q || c.nome.toLowerCase().includes(q) || c.telefone.includes(q) || c.frente.toLowerCase().includes(q);
+          return okSeg && okQ;
+        });
+
+        return `
+          <div class="page-head">
+            <div>
+              <h1>Clientes · Base 360º</h1>
+              <p>Clique em qualquer pessoa para abrir a ficha completa (compras, datas especiais, cerimonialista e tags).</p>
+            </div>
+          </div>
+
+          <div class="card" style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between">
+            <div style="display:flex; flex-wrap:wrap; gap:6px">
+              ${segs
+                .map(
+                  (s) =>
+                    `<button class="chip-btn ${STATE.clientFilter === s ? "active" : ""}" onclick="setClientFilter('${s}')">${s === "todos" ? "Todos" : s}</button>`,
+                )
+                .join("")}
+            </div>
+            <input class="input" style="max-width:260px" placeholder="Filtrar por nome ou telefone..." value="${STATE.clientQuery}" oninput="setClientQuery(this.value)" />
+          </div>
+
+          <div class="card pad-0" style="overflow-x:auto">
+            <table>
+              <thead>
+                <tr>
+                  <th>Cliente</th>
+                  <th>Frente principal</th>
+                  <th>Segmento</th>
+                  <th>Datas importantes</th>
+                  <th style="text-align:right">Total gasto</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${lista
+                  .map(
+                    (c) => `
+                  <tr class="clickable" onclick="openDrawer('${c.id}')">
+                    <td>
+                      <strong>${c.nome}</strong>
+                      <div style="font-size:12px; color:var(--muted)">${c.telefone} · ${c.ultima}</div>
+                    </td>
+                    <td>${c.frente}</td>
+                    <td><span class="badge ${c.segmento === "VIP" ? "badge-verde" : c.segmento === "Em risco" ? "badge-alerta" : c.segmento === "Noiva / Evento" ? "badge-blush" : "badge-creme"}">${c.segmento}</span></td>
+                    <td style="font-size:12.5px; color:var(--muted)">${c.datas}</td>
+                    <td style="text-align:right" class="tnum"><strong>${brl(c.ltv)}</strong></td>
+                  </tr>`,
+                  )
+                  .join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      /* ======================= AÇÕES INTERATIVAS ======================= */
+      function confirmarFechamento(id) {
+        const idx = STATE.pendentesFechamento.findIndex((p) => p.id === id);
+        if (idx === -1) return;
+        const item = STATE.pendentesFechamento.splice(idx, 1)[0];
+        STATE.registradasHoje.unshift({
+          nome: item.nome,
+          frente: item.frente,
+          itens: item.itens,
+          valor: item.valor,
+          hora: "Agora",
+        });
+        if (item.frente.includes("Buquê")) {
+          STATE.faturamentoBase.buques += item.valor;
+          STATE.hoje.buques += item.valor;
+        } else if (item.frente.includes("Casamento")) {
+          STATE.faturamentoBase.eventos += item.valor;
+          STATE.hoje.eventos += item.valor;
+          const ev = STATE.eventos.find((e) => e.clienteId === item.clienteId && e.etapa === "fechado");
+          if (ev) ev.recebido = Math.min(ev.valor, ev.recebido + item.valor);
+        } else {
+          STATE.faturamentoBase.empresas += item.valor;
+          STATE.hoje.empresas += item.valor;
+        }
+        STATE.semanaAtual[5] += item.valor;
+        showToast(`Venda de ${item.nome} (${brl(item.valor)}) registrada e somada no painel!`);
+        celebrar();
+        render();
+      }
+
+      function dispensarFechamento(id) {
+        STATE.pendentesFechamento = STATE.pendentesFechamento.filter((p) => p.id !== id);
+        showToast("Conversa marcada como 'não foi venda'.");
+        render();
+      }
+
+      function registrarVendaRapida() {
+        STATE.registradasHoje.unshift({
+          nome: "Cliente balcão · Aldeota",
+          frente: "Buquês & Presentes",
+          itens: "Buquê Rosas & Astromélias (pronta-entrega)",
+          valor: 220,
+          hora: "Agora",
+        });
+        STATE.faturamentoBase.buques += 220;
+        STATE.hoje.buques += 220;
+        STATE.semanaAtual[5] += 220;
+        showToast("Venda rápida de balcão (R$ 220) lançada!");
+        render();
+      }
+
+      function setWaFilter(f) {
+        STATE.waFilter = f;
+        render();
+      }
+
+      function selectWa(id) {
+        STATE.waSelectedId = id;
+        render();
+      }
+
+      function enviarMsgWa(e, id) {
+        e.preventDefault();
+        const input = document.getElementById("waInput");
+        const txt = input.value.trim();
+        if (!txt) return;
+        const c = STATE.conversas.find((x) => x.id === id);
+        c.mensagens.push({ dir: "out", hora: "Agora", txt });
+        c.aguardando = false;
+        c.preview = txt;
+        c.ultimaHora = "Agora";
+        showToast("Resposta enviada pelo WhatsApp oficial da Art Flor!");
+        render();
+      }
+
+      function sugerirIaWa(id) {
+        const c = STATE.conversas.find((x) => x.id === id);
+        const input = document.getElementById("waInput");
+        input.value =
+          c.frente === "Casamentos"
+            ? "Oi Camila! Que alegria receber indicação da Ivana 🤍 Já anotei a data 18/04 no Espaço Lagoa. Você prefere uma conversa rápida por aqui ou agendar um café na loja da Aldeota?"
+            : "Perfeito, Rafael! Comprovante recebido e cartão anotado com todo carinho. Saindo para entrega na Aldeota até 16h30!";
+        input.focus();
+      }
+
+      function avancarEvento(id) {
+        const ordem = ["novo", "orcamento", "negociacao", "fechado"];
+        const e = STATE.eventos.find((x) => x.id === id);
+        const i = ordem.indexOf(e.etapa);
+        if (i < ordem.length - 1) {
+          e.etapa = ordem[i + 1];
+          e.diasParado = 0;
+          if (e.etapa === "fechado" && e.recebido === 0) {
+            const sinal = Math.round(e.valor * 0.3);
+            e.recebido = sinal;
+            STATE.faturamentoBase.eventos += sinal;
+            STATE.hoje.eventos += sinal;
+            showToast(`${e.titulo} FECHADO! Sinal de ${brl(sinal)} lançado no faturamento.`);
+            celebrar();
+          } else {
+            showToast(`${e.titulo} avançou para "${e.etapa}".`);
+          }
+          render();
+        }
+      }
+
+      function receberParcela(id) {
+        const e = STATE.eventos.find((x) => x.id === id);
+        const falta = e.valor - e.recebido;
+        const parcela = Math.min(falta, 2500);
+        e.recebido += parcela;
+        STATE.faturamentoBase.eventos += parcela;
+        STATE.hoje.eventos += parcela;
+        STATE.semanaAtual[5] += parcela;
+        if (e.recebido >= e.valor) {
+          showToast(`${e.titulo} QUITADO! Última parcela de ${brl(parcela)} recebida.`);
+          celebrar();
+        } else {
+          showToast(`Parcela de ${brl(parcela)} recebida de ${e.titulo}!`);
+        }
+        render();
+      }
+
+      function dispararUmRegua(id) {
+        const r = STATE.regua.find((x) => x.id === id);
+        r.enviado = true;
+        showToast(`Mensagem enviada para ${r.nome}!`);
+        render();
+      }
+
+      function dispararTodosRegua() {
+        STATE.regua.forEach((r) => (r.enviado = true));
+        showToast("Todos os follow-ups e lembretes de hoje foram enviados!");
+        render();
+      }
+
+      function setClientFilter(s) {
+        STATE.clientFilter = s;
+        render();
+      }
+
+      function setClientQuery(q) {
+        STATE.clientQuery = q;
+        render();
+      }
+
+      /* ======================= FICHA 360 & BUSCA ======================= */
+      function openDrawer(clienteId) {
+        const c = STATE.clientes.find((x) => x.id === clienteId);
+        if (!c) return;
+        document.getElementById("drawerContent").innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px">
+            <div>
+              <span class="badge badge-verde">${c.segmento}</span>
+              <h2 style="font-size:24px; margin-top:6px">${c.nome}</h2>
+              <p style="font-size:13px; color:var(--muted)">${c.telefone} · ${c.frente}</p>
+            </div>
+            <button class="btn btn-ghost btn-sm" onclick="closeDrawer()">Fechar ✕</button>
+          </div>
+          <div class="grid-2">
+            <div class="card" style="padding:14px"><span class="stat-label">Total gasto</span><p class="stat-val good tnum" style="font-size:22px">${brl(c.ltv)}</p></div>
+            <div class="card" style="padding:14px"><span class="stat-label">Compras</span><p class="stat-val tnum" style="font-size:22px">${c.compras}</p></div>
+          </div>
+          <div class="card">
+            <span class="stat-label">Datas comemorativas &amp; contexto</span>
+            <p style="font-size:13.5px; margin-top:6px">${c.datas}</p>
+            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:10px">
+              ${c.tags.map((t) => `<span class="badge badge-blush">${t}</span>`).join("")}
+            </div>
+          </div>
+          <div class="card pad-0">
+            <div style="padding:14px 18px; border-bottom:1px solid var(--borda)"><span class="stat-label">Linha do tempo</span></div>
+            <ul class="list">${c.historico.map((h) => `<li style="font-size:13px">${h}</li>`).join("")}</ul>
+          </div>
+          <button class="btn btn-wa" onclick="closeDrawer(); setTab('whatsapp')">Abrir conversa no WhatsApp →</button>
+        `;
+        document.getElementById("drawerOverlay").classList.add("open");
+      }
+
+      function closeDrawer() {
+        document.getElementById("drawerOverlay").classList.remove("open");
+      }
+
+      function renderSearch(q = "") {
+        const termo = q.trim().toLowerCase();
+        const res = STATE.clientes.filter(
+          (c) => !termo || c.nome.toLowerCase().includes(termo) || c.telefone.includes(termo) || c.datas.toLowerCase().includes(termo) || c.frente.toLowerCase().includes(termo),
+        );
+        document.getElementById("searchResults").innerHTML = res.length
+          ? res
+              .map(
+                (c) => `
+            <li style="cursor:pointer" onclick="closeSearchModal(); openDrawer('${c.id}')">
+              <div>
+                <strong style="font-size:14px">${c.nome}</strong>
+                <p style="font-size:12px; color:var(--muted)">${c.telefone} · ${c.frente}</p>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px">
+                <span class="badge badge-creme">${c.segmento}</span>
+                <strong class="tnum" style="font-size:13px">${brl(c.ltv)}</strong>
+              </div>
+            </li>`,
+              )
+              .join("")
+          : `<li style="color:var(--muted); font-size:13px">Nenhuma cliente encontrada para “${q}”.</li>`;
+      }
+
+      function openSearchModal() {
+        document.getElementById("searchModal").classList.add("open");
+        const inp = document.getElementById("searchInput");
+        inp.value = "";
+        renderSearch("");
+        setTimeout(() => inp.focus(), 20);
+      }
+
+      function closeSearchModal() {
+        document.getElementById("searchModal").classList.remove("open");
+      }
+
+      /* ======================= SIMULADOR AO VIVO ======================= */
+      const SIMULACOES = [
+        { nome: "Daniela Moura", frente: "Buquês & Presentes", itens: "Buquê 12 Rosas Colombianas + caixa de chocolates", valor: 285 },
+        { nome: "Escritório Cavalcante Adv.", frente: "Empresas & Casa Florida", itens: "Arranjo mesa de reunião (assinatura)", valor: 490 },
+        { nome: "Thiago & Bruna (Noivos)", frente: "Casamentos & Eventos", itens: "Sinal de reserva · Buquê de noiva + lapelas", valor: 1200 },
+      ];
+      let simIdx = 0;
+
+      document.getElementById("btnSimular").addEventListener("click", () => {
+        const s = SIMULACOES[simIdx % SIMULACOES.length];
+        simIdx++;
+        STATE.pendentesFechamento.unshift({
+          id: "sim-" + Date.now(),
+          clienteId: "c1",
+          nome: s.nome,
+          telefone: "(85) 99" + Math.floor(100 + Math.random() * 899) + "-" + Math.floor(1000 + Math.random() * 8999),
+          hora: "Agora",
+          frente: s.frente,
+          sinal: "Comprovante Pix recebido pelo WhatsApp",
+          itens: s.itens,
+          valor: s.valor,
+          entrega: "Hoje · Fortaleza",
+        });
+        showToast(`Novo pedido de ${s.nome} (${brl(s.valor)}) chegou no Fechamento!`);
+        render();
+      });
+
+      /* ======================= INIT & EVENTS ======================= */
+      document.querySelectorAll("[data-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => setTab(btn.dataset.tab));
+      });
+      document.getElementById("openSearch").addEventListener("click", openSearchModal);
+      document.getElementById("closeSearch").addEventListener("click", closeSearchModal);
+      document.getElementById("searchModal").addEventListener("click", closeSearchModal);
+      document.getElementById("drawerOverlay").addEventListener("click", closeDrawer);
+      document.getElementById("searchInput").addEventListener("input", (e) => renderSearch(e.target.value));
+      document.getElementById("btnNotif").addEventListener("click", toggleBell);
+      document.getElementById("bellPanel").addEventListener("click", (e) => e.stopPropagation());
+      document.addEventListener("click", closeBell);
+      window.addEventListener("keydown", (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+          e.preventDefault();
+          openSearchModal();
+        } else if (e.key === "Escape") {
+          closeSearchModal();
+          closeDrawer();
+          closeBell();
+        }
+      });
+
+      function render() {
+        updateBadges();
+        renderBell();
+        const map = {
+          visao: renderVisao,
+          ia: renderIa,
+          fechamento: renderFechamento,
+          whatsapp: renderWhatsapp,
+          eventos: renderEventos,
+          regua: renderRegua,
+          clientes: renderClientes,
+        };
+        document.getElementById("mainContent").innerHTML = (map[STATE.tab] || renderVisao)();
+      }
+
+      /* ======================= PONTE SITE -> CRM ======================= */
+      function ingestSiteLeads(announce = false) {
+        let leads = [];
+        try {
+          leads = JSON.parse(localStorage.getItem("artflor_site_leads_v1") || "[]");
+        } catch (e) {
+          return;
+        }
+        let added = 0;
+        leads.slice().reverse().forEach((lead) => {
+          if (!lead || !lead.id) return;
+          const convId = "wa-" + lead.id;
+          if (STATE.conversas.some((c) => c.id === convId)) return;
+          added++;
+          const clienteId = "cli-" + lead.id;
+          const frenteLonga =
+            lead.frente === "Casamentos"
+              ? "Casamentos & Eventos"
+              : lead.frente === "Empresas"
+                ? "Empresas & Casa Florida"
+                : "Buquês & Presentes";
+
+          STATE.clientes.unshift({
+            id: clienteId,
+            nome: lead.nome,
+            telefone: lead.telefone || "(85) 99999-0000",
+            frente: frenteLonga,
+            segmento: "Novo (via Site)",
+            ltv: lead.valor || 0,
+            compras: 1,
+            ultimaCompra: "Hoje · via Site",
+            datas: lead.dataEvento ? `Casamento previsto: ${lead.dataEvento}` : "Primeiro pedido pelo Site Comercial",
+            tags: ["Origem: Site Art Flor", lead.frente],
+            historico: [`Hoje · ${lead.itens}`],
+          });
+
+          STATE.conversas.unshift({
+            id: convId,
+            clienteId,
+            nome: lead.nome,
+            telefone: lead.telefone || "(85) 99999-0000",
+            frente: lead.frente || "Buquês hoje",
+            aguardando: true,
+            ultimaHora: "Agora (Site)",
+            preview: (lead.mensagem || lead.itens || "").slice(0, 62) + "...",
+            mensagens: [{ dir: "in", hora: "Agora", txt: lead.mensagem || lead.itens }],
+          });
+          STATE.waSelectedId = convId;
+
+          if (lead.tipo === "casamento") {
+            STATE.eventos.unshift({
+              id: "ev-" + lead.id,
+              titulo: lead.nome.replace(" (Noiva)", ""),
+              cerimonialista: lead.cerimonialista || "Direto pelo site",
+              data: lead.dataEvento || "A definir",
+              valor: lead.valor || 15000,
+              recebido: 0,
+              etapa: "novo",
+              diasParado: 0,
+              clienteId,
+            });
+          } else {
+            STATE.pendentesFechamento.unshift({
+              id: "fech-" + lead.id,
+              clienteId,
+              nome: lead.nome,
+              telefone: lead.telefone || "(85) 99999-0000",
+              hora: "Agora (Site)",
+              frente: frenteLonga,
+              sinal: "Pedido estruturado vindo do Site Comercial",
+              itens: lead.itens,
+              valor: lead.valor || 280,
+              entrega: "Hoje · Fortaleza",
+            });
+          }
+        });
+        if (added > 0 && announce) {
+          showToast(`${added} novo(s) registro(s) recebidos automaticamente do Site Comercial!`);
+        }
+      }
+
+      window.addEventListener("storage", (e) => {
+        if (e.key === "artflor_site_leads_v1") {
+          ingestSiteLeads(true);
+          render();
+        }
+      });
+
+      ingestSiteLeads(false);
+      const initialHash = (window.location.hash || "").replace("#", "");
+      if (["visao", "ia", "fechamento", "whatsapp", "eventos", "regua", "clientes"].includes(initialHash)) {
+        setTab(initialHash);
+      } else {
+        render();
+      }
+    </script>
+  </body>
+</html>
